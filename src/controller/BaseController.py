@@ -1,5 +1,9 @@
-from abc import ABC
+from abc import ABC, abstractmethod
+from model.Game import Game
 
 
 class BaseController(ABC):
-    pass
+
+    @abstractmethod
+    def run(game: Game) -> "BaseController":
+        pass

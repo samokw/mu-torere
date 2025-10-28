@@ -8,5 +8,5 @@ class BasePage(ABC):
         pass
 
     @abstractmethod
-    def get_input():
+    def get_input() -> str:
         pass
