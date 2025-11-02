@@ -1,4 +1,4 @@
-from BaseController import BaseController
+from controller.BaseController import BaseController
 
 
 class RuleController(BaseController):

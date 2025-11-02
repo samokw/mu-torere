@@ -1,4 +1,4 @@
-from BaseController import BaseController
+from controller.BaseController import BaseController
 from view.GamePage import GamePage
 
 

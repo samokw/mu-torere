@@ -1,4 +1,4 @@
-from BasePage import BasePage
+from view.BasePage import BasePage
 
 
 class GamePage(BasePage):

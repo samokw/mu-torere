@@ -13,7 +13,7 @@ def main():
 
     # Runs the supervisor, starting from a MainMenuController
     supervisor = Supervisor()
-    supervisor.run_supervisor_loop(GameController())
+    supervisor.run_supervisor_loop(game, GameController())
 
 
 if __name__ == "__main__":
