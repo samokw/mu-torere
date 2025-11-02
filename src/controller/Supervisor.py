@@ -3,7 +3,7 @@ from model.Game import Game
 
 
 class Supervisor:
-    def run_supervisor_loop(game: Game, initial_controller: BaseController):
+    def run_supervisor_loop(self, game: Game, initial_controller: BaseController):
         """
         Run the passed controller and then continue running whatever controller is
         returned from the previous one, until no controller is returned.
