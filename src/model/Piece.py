@@ -1,5 +1,10 @@
-from Player import Player
 class Piece:
-    def __init__(self, piece_id: int, ownership: Player):
+    """
+    A class to represent a piece
+
+    Atrributes:
+        piece_id (int): the id of the player
+    """
+    def __init__(self, piece_id: int):
+        """initialize a new player"""
         self.piece_id = piece_id
-        self.ownership = ownership
