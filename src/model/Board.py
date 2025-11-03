@@ -1,2 +1,8 @@
+from model.Piece import Piece
+
+
 class Board:
-    pass
+
+    # THIS IS A STUB
+    positions: list[int]
+    pieces: list[Piece]
