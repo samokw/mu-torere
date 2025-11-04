@@ -1,4 +1,4 @@
-from Piece import Piece
+from model.Piece import Piece
 
 
 class Player:
