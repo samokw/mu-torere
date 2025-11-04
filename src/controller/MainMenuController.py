@@ -3,6 +3,7 @@ from controller.RuleController import RuleController
 from controller.GameController import GameController
 from view.MainMenu import MainMenu
 from model.Game import Game
+import sys
 
 class MainMenuController(BaseController):
     def run(self, game):
@@ -24,7 +25,8 @@ class MainMenuController(BaseController):
             elif(page_input.upper() == "I"):
                 next_controller = RuleController(None)
             elif(page_input.upper() == "E"):
-                next_controller = None
+                sys.exit(1)
+                # next_controller = None
             else:
                 page.display_page((f"{page_input} is not a valid, please enter one of the displayed options",None))
         

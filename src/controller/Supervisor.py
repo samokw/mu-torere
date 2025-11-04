@@ -1,5 +1,6 @@
 from BaseController import BaseController
 from model.Game import Game
+from controller.MainMenuController import MainMenuController
 
 
 class Supervisor:
@@ -15,8 +16,9 @@ class Supervisor:
         # after it. The Game model is passed to each one
         # through its `run()` method.
         #
-        # When there are no more controllers to run, the
-        # supervisor exits.
-        while controller is not None:
+        # Controllers are responsible for calling sys.exit() when the game needs to be exited
+        while True:
+            if new_controller is None:
+                new_controller = MainMenuController()
             new_controller = controller.run(game)
             controller = new_controller

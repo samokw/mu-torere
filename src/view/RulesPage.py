@@ -1,5 +1,16 @@
-from BasePage import BasePage
+from view.BasePage import BasePage
 
 
 class RulesPage(BasePage):
-    pass
+    rules_string = """\n\nInstructions:
+
+Mu Torere - Players take turns moving their pieces to empty adjacent slots or the 
+middle if flanked by an emnemy piece. To win the enemy must have no availble moves.\n
+How to play - Select piece owned by you with a valid move available by entering piece number\n\n"""
+    
+    def display_page(self, page_info):
+       print(RulesPage.rules_string)
+    
+    def get_input(self):
+        return None
+
