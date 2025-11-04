@@ -1,5 +1,7 @@
 from controller.BaseController import BaseController
 from view.GamePage import GamePage
+from model.GameStatus import GameStatus
+from controller.QuitController import QuitController
 
 
 class GameController(BaseController):
@@ -9,14 +11,33 @@ class GameController(BaseController):
         # Displays a game page with the given game and continues
         # prompting the user for input until they select to return
         # to the menu.
-
-        # while game is not won, keep asking for input
-        #   display page
-        #   validate move against current player
-        #   make move if valid
-        #   set error message if invalid
-        #   continue to run again
-
         game_page = GamePage()
-        game_page.display_page(game)
-        input = game_page.get_input()
+        err_msg = ""
+        while game.status == GameStatus.InProgress:
+            # NOTE: This approach to getting current player makes me sad
+            current_player = game.players[game.turn]
+
+            game_page.display_page((err_msg, game))
+            retrieved_input = game_page.get_input()
+
+            # Exit if entered E or e
+            if retrieved_input.lower() == "e":
+                return QuitController()
+
+            # Ensure given value is an integer and a valid piece
+            try:
+                piece_to_move = int(retrieved_input)
+            except:
+                err_msg = "Enter a piece ID or [E] to exit!"
+                continue
+
+            if not current_player.is_owned(piece_to_move):
+                err_msg = "You do not own this piece!"
+                continue
+
+            if not game.board.is_legal(None, piece_to_move, game.turn):
+                err_msg = "You may not make that move!"
+                continue
+
+            game.board.make_move(game.turn, piece_to_move)
+            game.switch_turn()

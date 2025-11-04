@@ -11,6 +11,8 @@ class GamePage(BasePage):
 
     def display_page(self, page_info: tuple[str, Game]):
 
+        print(page_info)
+        print(str(page_info[1]))
         err_msg = page_info[0]
         game = page_info[1]
 
@@ -20,7 +22,7 @@ class GamePage(BasePage):
         print(
             f"Select piece [{player.pieces[0].piece_id}-{player.pieces[-1].piece_id}]"
         )
-        print(self.print_board_display(game.board))
+        print(self.print_board_display(game))
         print("[E] Exit")
 
     def get_input(self):
@@ -65,5 +67,8 @@ class GamePage(BasePage):
             return str(piece_id)
 
         else:
+            print("Getting player for piece ", piece_at_pos)
+            print([str(piece) for piece in game.players[0].pieces])
+            print([str(piece) for piece in game.players[1].pieces])
             player = self.get_player_for_piece(game, piece_at_pos)
             return f"{GamePage.PLAYER_COLOURS.get(player.player_id, '')}{piece_id}"
