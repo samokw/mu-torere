@@ -16,7 +16,7 @@ class Game:
 
         self.board = Board()
         self.players = [
-            Player(0, pieces=self.board.pieces[:3]),
+            Player(0, pieces=self.board.pieces[:4]),
             Player(1, pieces=self.board.pieces[4:]),
         ]
         self.status = GameStatus.InProgress
@@ -39,9 +39,10 @@ class Game:
 
     def switch_turn(self) -> int:
         if self.turn == 1:
-            return 0
+            self.turn = 0
         else:
-            return 1
+            self.turn = 1
+        return self.turn
 
     def load_game(self) -> "Game":
         return None

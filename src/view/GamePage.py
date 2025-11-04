@@ -11,12 +11,11 @@ class GamePage(BasePage):
 
     def display_page(self, page_info: tuple[str, Game]):
 
-        print(page_info)
-        print(str(page_info[1]))
         err_msg = page_info[0]
         game = page_info[1]
 
         player = game.players[game.turn]
+        self.print_screen_clear()
         print(err_msg)
         print(f"Player {player.player_id} Turn")
         print(
@@ -35,8 +34,7 @@ class GamePage(BasePage):
 
         print_string += f" {self.colourize_piece_id(game, board.positions[5])}   {self.colourize_piece_id(game, board.positions[1])}\n"
         print_string += f"{self.colourize_piece_id(game, board.positions[6])}     {self.colourize_piece_id(game, board.positions[2])}\n"
-        print_string += "\n"
-        print_string += f"   {self.colourize_piece_id(game, board.positions[0])}"
+        print_string += f"   {self.colourize_piece_id(game, board.positions[0])}\n"
         print_string += f"{self.colourize_piece_id(game, board.positions[7])}     {self.colourize_piece_id(game, board.positions[3])}\n"
         print_string += f" {self.colourize_piece_id(game, board.positions[8])}   {self.colourize_piece_id(game, board.positions[4])}\n"
 
@@ -54,7 +52,7 @@ class GamePage(BasePage):
         players = game.players
 
         for player in players:
-            if player.is_owned(piece):
+            if player.is_owned(piece.piece_id):
                 return player
 
         return None
@@ -67,8 +65,7 @@ class GamePage(BasePage):
             return str(piece_id)
 
         else:
-            print("Getting player for piece ", piece_at_pos)
-            print([str(piece) for piece in game.players[0].pieces])
-            print([str(piece) for piece in game.players[1].pieces])
             player = self.get_player_for_piece(game, piece_at_pos)
-            return f"{GamePage.PLAYER_COLOURS.get(player.player_id, '')}{piece_id}"
+            return (
+                f"{GamePage.PLAYER_COLOURS.get(player.player_id, '')}{piece_id}\033[0m"
+            )

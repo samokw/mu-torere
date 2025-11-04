@@ -10,3 +10,6 @@ class BasePage(ABC):
     @abstractmethod
     def get_input() -> str:
         pass
+
+    def print_screen_clear(self):
+        print("\033[2J")
