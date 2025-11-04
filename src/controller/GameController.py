@@ -35,9 +35,11 @@ class GameController(BaseController):
                 err_msg = "You do not own this piece!"
                 continue
 
+            # Validate the move is legal
             if not game.board.is_legal(None, piece_to_move, game.turn):
                 err_msg = "You may not make that move!"
                 continue
 
+            # If we reached here, assume everything is valid.
             game.board.make_move(game.turn, piece_to_move)
             game.switch_turn()
