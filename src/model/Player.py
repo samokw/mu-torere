@@ -17,10 +17,4 @@ class Player:
 
     def is_owned(self, user_input: int) -> bool:
         """checks if a piece is owned by the current player"""
-        match = next(
-            (piece for piece in self.pieces if piece.piece_id == user_input), None
-        )
-        return match is not None
-
-    def __str__(self):
-        return "Player #" + str(self.player_id)
+        return user_input in [piece.piece_id for piece in self.pieces]
