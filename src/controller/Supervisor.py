@@ -16,8 +16,8 @@ class Supervisor:
         # through its `run()` method.
         #
         # Controllers are responsible for calling sys.exit() when the game needs to be exited
-        while True is True:
+        while True:
             if controller is None:
-                controller = initial_controller.__class__()
+                controller = initial_controller
             new_controller = controller.run(game)
             controller = new_controller
