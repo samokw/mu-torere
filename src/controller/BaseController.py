@@ -5,5 +5,5 @@ from model.Game import Game
 class BaseController(ABC):
 
     @abstractmethod
-    def run(game: Game) -> "BaseController":
+    def run(self, game: Game) -> "BaseController":
         pass
