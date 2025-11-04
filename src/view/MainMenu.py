@@ -9,8 +9,7 @@ class MainMenu(BasePage):
         [I] Instructions
         [E] Exit"""
     
-    # def display_page(self, page_info: tuple[str, Game]):
-    def display_page(self, page_info):
+    def display_page(self, page_info: tuple[str, Game]):
         err_msg = page_info[0]
         
         if err_msg is not None:
