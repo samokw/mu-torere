@@ -15,8 +15,9 @@ class Supervisor:
         # after it. The Game model is passed to each one
         # through its `run()` method.
         #
-        # When there are no more controllers to run, the
-        # supervisor exits.
-        while controller is not None:
+        # Controllers are responsible for calling sys.exit() when the game needs to be exited
+        while True:
+            if controller is None:
+                controller = initial_controller
             new_controller = controller.run(game)
             controller = new_controller
