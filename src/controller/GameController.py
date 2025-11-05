@@ -2,15 +2,20 @@ from controller.BaseController import BaseController
 from view.GamePage import GamePage
 from model.GameStatus import GameStatus
 from controller.QuitController import QuitController
+from model.Game import Game
 
 
 class GameController(BaseController):
 
-    def run(self, game):
+    def __init__(self, game: Game):
+        self.game = game
+
+    def run(self):
 
         # Displays a game page with the given game and continues
         # prompting the user for input until they select to return
         # to the menu.
+        game = self.game
         game_page = GamePage()
         err_msg = ""
         while game.status == GameStatus.InProgress:
@@ -43,3 +48,4 @@ class GameController(BaseController):
             # If we reached here, assume everything is valid.
             game.board.make_move(game.turn, piece_to_move)
             game.switch_turn()
+            err_msg = ""

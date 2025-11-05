@@ -3,13 +3,12 @@ from view.RulesPage import RulesPage
 
 
 class RuleController(BaseController):
-    def __init__(self, game):
+    def __init__(self):
         pass
-    
-    def run(self, game):
+
+    def run(self):
         page = RulesPage()
         page.display_page(None)
-        
+
         next_controller = None
         return next_controller
-
