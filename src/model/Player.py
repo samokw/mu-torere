@@ -5,7 +5,7 @@ class Player:
     """
     A class to represent a player
 
-    Atrributes:
+    Attributes:
         player_id (int): the id of the player
         pieces (list[Piece]): the pieces the player owns
     """
