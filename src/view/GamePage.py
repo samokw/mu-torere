@@ -15,7 +15,7 @@ class GamePage(BasePage):
         game = page_info[1]
 
         player = game.players[game.turn]
-        # self.print_screen_clear()
+        self.print_screen_clear()
         print(err_msg)
         print(f"Player {player.player_id} Turn")
         print(
