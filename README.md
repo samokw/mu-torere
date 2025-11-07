@@ -36,11 +36,10 @@ This program requires **Python 3.11** or higher to run. You can install **Python
 – User guide/demo—Explain how a user should use the game, show your game in action (e.g. a sequence of screenshots or a gif)
 
 ## Developer Contact
-– Contact—who made this game (names of the developers with links to github, webpage if available)
-Roman Blotsky [Github](https://github.com/rblotsky)
-Sukhman Brar [Github](https://github.com/sukhman785)
-Eyoel Matiwos [Github](https://github.com/eyoelmatiwos)
-Chibuzor Okwusiuno [Github](https://github.com/samokw)
+- Roman Blotsky — [GitHub](https://github.com/rblotsky)
+- Sukhman Brar — [GitHub](https://github.com/sukhman785)
+- Eyoel Matiwos — [GitHub](https://github.com/eyoelmatiwos)
+- Chibuzor Okwusiuno — [GitHub](https://github.com/samokw)
 
 
 ## License
