@@ -37,6 +37,11 @@ This program requires **Python 3.11** or higher to run. You can install **Python
 
 ## Developer Contact
 – Contact—who made this game (names of the developers with links to github, webpage if available)
+Roman Blotsky [Github](https://github.com/rblotsky)
+Sukhman Brar [Github](https://github.com/sukhman785)
+Eyoel Matiwos [Github](https://github.com/eyoelmatiwos)
+Chibuzor Okwusiuno [Github](https://github.com/samokw)
+
 
 ## License
 MIT Licence - located at [LICENCE.txt](LICENCE.txt)
