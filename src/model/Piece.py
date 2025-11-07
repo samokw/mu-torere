@@ -4,7 +4,7 @@ class Piece:
 
     Attributes:
         piece_id (int): the id of the piece
-        player_id (int): the id of the player, if the player id is 0 its unassigned
+        player_id (int): the id of the player
     """
 
     def __init__(self, piece_id: int):
@@ -17,11 +17,6 @@ class Piece:
     @property
     def player_id(self) -> int:
         return self.__player_id
-
-    @property
-    def is_assigned(self) -> bool:
-        """checks if player_id has been assigned (1 or 2)"""
-        return self.__player_id != 0
 
     @player_id.setter
     def player_id(self, id):

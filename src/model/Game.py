@@ -3,10 +3,19 @@ from model.Player import Player
 from model.Piece import Piece
 from model.GameStatus import GameStatus
 
+import random
 
 class Game:
+    """
+    A class to represent a game
 
-    # THIS IS A STUB
+    Attributes:
+        board (Board): the representation of the board
+        players list[Player]: the list of players who are participating in the game
+        status (Gamestatus): an enum presenting the progress of the game
+        turn (int): a number representing who's turn it is
+    """
+
     board: Board
     players: list[Player]
     status: GameStatus
@@ -20,22 +29,50 @@ class Game:
             Player(1, pieces=self.board.pieces[4:]),
         ]
         self.status = GameStatus.InProgress
-        self.turn = 0
+        self.turn = self.coin_toss()
 
     def save_game(self):
         pass
 
     def coin_toss(self) -> int:
-        return 1
+        return random.randint(0, 1)
 
     def start_game(self, turn):
-        pass
+        """
+        changes the game status to be in progress
+        """
+        self.status = GameStatus.InProgress
 
     def end_game(self) -> GameStatus:
-        return GameStatus.WonByPlayer1
+        """
+        ends game, by checking if there is a winner ans returning the updated status
+        """
+        new_status = self.check_for_winner(self.board)
+        if new_status is not None:
+            self.status = new_status
+        return self.status
 
     def check_for_winner(self, board) -> GameStatus:
-        return
+        """
+        checks whether either player has no legal moves left.
+        returns a GameStatus enum value (InProgress, WonByPlayer1, WonByPlayer2).
+        """
+        positions = board.positions
+        def has_legal_move(player_turn: int) -> bool:
+            for index, piece_id in enumerate(positions):
+                # the empty spot
+                if piece_id == 0:
+                    continue
+                if board.is_legal(positions,index, player_turn):
+                    return True
+            return False
+
+        if not has_legal_move(0):
+            return GameStatus.WonByPlayer2
+        if not has_legal_move(1):
+            return GameStatus.WonByPlayer1
+
+        return GameStatus.InProgress
 
     def switch_turn(self) -> int:
         if self.turn == 1:
