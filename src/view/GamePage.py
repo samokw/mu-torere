@@ -24,6 +24,13 @@ class GamePage(BasePage):
         print(self.print_board_display(game))
         print("[E] Exit")
 
+    def print_win_screen(self, winning_player: int, game: Game):
+        print(f"Player {winning_player} is Victorious")
+        print(self.print_board_display(game))
+        print("[S] Start New Game")
+        print("[M] Main Menu")
+        print("[E] Exit")
+
     def get_input(self):
         retrieved_input = input("Input: ")
         return retrieved_input
@@ -32,11 +39,11 @@ class GamePage(BasePage):
         board = game.board
         print_string = ""
 
-        print_string += f" {self.colourize_piece_id(game, board.positions[5])}   {self.colourize_piece_id(game, board.positions[1])}\n"
-        print_string += f"{self.colourize_piece_id(game, board.positions[6])}     {self.colourize_piece_id(game, board.positions[2])}\n"
+        print_string += f" {self.colourize_piece_id(game, board.positions[8])}   {self.colourize_piece_id(game, board.positions[1])}\n"
+        print_string += f"{self.colourize_piece_id(game, board.positions[7])}     {self.colourize_piece_id(game, board.positions[2])}\n"
         print_string += f"   {self.colourize_piece_id(game, board.positions[0])}\n"
-        print_string += f"{self.colourize_piece_id(game, board.positions[7])}     {self.colourize_piece_id(game, board.positions[3])}\n"
-        print_string += f" {self.colourize_piece_id(game, board.positions[8])}   {self.colourize_piece_id(game, board.positions[4])}\n"
+        print_string += f"{self.colourize_piece_id(game, board.positions[6])}     {self.colourize_piece_id(game, board.positions[3])}\n"
+        print_string += f" {self.colourize_piece_id(game, board.positions[5])}   {self.colourize_piece_id(game, board.positions[4])}\n"
 
         return print_string
 

@@ -27,11 +27,12 @@ class GameController(BaseController):
 
             # Exit if entered E or e
             if retrieved_input.lower() == "e":
-                return QuitController()
+                return QuitController(game)
 
             # Ensure given value is an integer and a valid piece
             try:
                 piece_to_move = int(retrieved_input)
+                piece_position = game.board.positions.index(piece_to_move)
             except:
                 err_msg = "Enter a piece ID or [E] to exit!"
                 continue
@@ -41,11 +42,36 @@ class GameController(BaseController):
                 continue
 
             # Validate the move is legal
-            if not game.board.is_legal(None, piece_to_move, game.turn):
+            if not game.board.is_legal(game.board.positions, piece_position, game.turn):
                 err_msg = "You may not make that move!"
                 continue
 
             # If we reached here, assume everything is valid.
-            game.board.make_move(game.turn, piece_to_move)
+            game.board.make_move(game.board.positions, game.turn, piece_position)
+
+            # Check if anyone won - if so, break out of loop
+            if game.check_for_winner(game.board) != GameStatus.InProgress:
+                game.end_game()
+                break
+
+            # Go to next turn if not
             game.switch_turn()
             err_msg = ""
+
+        # Second loop to decide what to do after game is won
+        while game.status != GameStatus.InProgress:
+            game_page.print_win_screen(
+                1 if game.status == GameStatus.WonByPlayer1 else 2, game
+            )
+            final_input = game_page.get_input()
+
+            if final_input.lower() == "s":
+                game = Game()
+                game.start_game(game.coin_toss())
+                return GameController(game)
+
+            elif final_input.lower() == "m":
+                return None
+
+            elif final_input.lower() == "e":
+                return QuitController(game)
