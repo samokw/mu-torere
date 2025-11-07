@@ -20,8 +20,8 @@ class MainMenuController(BaseController):
                 new_game = Game()
                 next_controller = GameController(new_game)
             elif page_input.upper() == "L":
-                # the class list has loadGame() returning a game, so I'm assuming its a class method
-                loaded_game = Game.loadGame()
+                loaded_game = Game()
+                loaded_game = loaded_game.load_game()
                 next_controller = GameController(loaded_game)
             elif page_input.upper() == "I":
                 next_controller = RuleController(None)

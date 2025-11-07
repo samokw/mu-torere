@@ -5,6 +5,9 @@ from model.GameStatus import GameStatus
 
 import random
 
+SAVE_FILE_NAME = "MuTorereSave.txt"
+
+
 class Game:
     """
     A class to represent a game
@@ -32,7 +35,19 @@ class Game:
         self.turn = self.coin_toss()
 
     def save_game(self):
-        pass
+
+        try:
+            opened_file = open(SAVE_FILE_NAME, "w")
+        except IOError as err:
+            return False
+
+        lines_to_write = []
+        lines_to_write.append(str(self.turn) + "\n")
+        for piece_id in self.board.positions:
+            lines_to_write.append(str(piece_id) + "\n")
+        opened_file.writelines(lines_to_write)
+        opened_file.close()
+        return True
 
     def coin_toss(self) -> int:
         return random.randint(0, 1)
@@ -58,12 +73,13 @@ class Game:
         returns a GameStatus enum value (InProgress, WonByPlayer1, WonByPlayer2).
         """
         positions = board.positions
+
         def has_legal_move(player_turn: int) -> bool:
             for index, piece_id in enumerate(positions):
                 # the empty spot
                 if piece_id == 0:
                     continue
-                if board.is_legal(positions,index, player_turn):
+                if board.is_legal(positions, index, player_turn):
                     return True
             return False
 
@@ -82,7 +98,22 @@ class Game:
         return self.turn
 
     def load_game(self) -> "Game":
-        return None
+        try:
+            opened_file = open(SAVE_FILE_NAME, "r")
+        except IOError as err:
+            return None
+
+        read_lines = opened_file.readlines()
+        opened_file.close()
+
+        new_game = Game()
+        try:
+            new_game.turn = int(read_lines[0])
+            for i in range(len(new_game.board.positions)):
+                new_game.board.positions[i] = int(read_lines[i + 1])
+        except:
+            return None
+        return new_game
 
     def __str__(self):
         string = "Game Object"
