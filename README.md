@@ -7,7 +7,7 @@ A quick 2-player strategy game where a piece can only have one possible move at 
 3. [Guide and Demo](#guide-and-demo)
 4. [Developer Contact](#developer-contact)
 5. [License](#license)
-
+Start a new game from the main menu (press S).
 ## About Mu-Torere
 Mu-Torere is a game for 2 players originating from the Maori people. 
 
@@ -33,7 +33,39 @@ This program requires **Python 3.11** or higher to run. You can install **Python
 3. Run `python main.py` (or `python3 main.py` if the `python` command is unavailable)
 
 ## Guide and Demo
-– User guide/demo—Explain how a user should use the game, show your game in action (e.g. a sequence of screenshots or a gif)
+
+### Main Menu Page
+
+![Main Menu Page](/README/start_game.png)
+
+- Press S to start a new game.
+- Press L to load your last saved game.
+
+
+### Instructions Page
+
+![Instructions Page](/README/instructions.png)
+
+- Press I to view the Rules page.
+
+### Player Turn Page
+
+![Player Turn Page](/README/player_turn.png)
+
+- On this screen, select a piece by typing its ID. Green numbers are Player 0 (1–4); blue numbers are Player 1 (5–8).
+- If the move isn’t legal, a message will appear and you can try a different piece.
+
+
+### Exit + Save Page
+
+![Exit + Save Page](/README/save+exit.png)
+- Press E on any turn to open the Exit + Save page and quit (optionally save first).
+
+### Win Game
+
+![Fixtures By Year](/README/win_game.png)
+- The game ends when the player to move has no legal moves; the other player wins.
+
 
 ## Developer Contact
 - Roman Blotsky — [GitHub](https://github.com/rblotsky)
