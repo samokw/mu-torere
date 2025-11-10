@@ -7,7 +7,7 @@ A quick 2-player strategy game where a piece can only have one possible move at 
 3. [Guide and Demo](#guide-and-demo)
 4. [Developer Contact](#developer-contact)
 5. [License](#license)
-Start a new game from the main menu (press S).
+
 ## About Mu-Torere
 Mu-Torere is a game for 2 players originating from the Maori people. 
 
@@ -40,13 +40,13 @@ This program requires **Python 3.11** or higher to run. You can install **Python
 
 - Press S to start a new game.
 - Press L to load your last saved game.
+- Press I to view the Rules page.
 
 
 ### Instructions Page
 
 ![Instructions Page](/README/instructions.png)
 
-- Press I to view the Rules page.
 
 ### Player Turn Page
 
