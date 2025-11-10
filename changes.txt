@@ -1,0 +1,60 @@
+Addition of MVC Structure
+
+	Change: the original design only contained model classes (Game, Board, Player, Piece and GameStatus). Updated design introduces clear Model, View and Controller layers. (reference p. 6, Fig. 1 in original document)
+
+	Reason: To make the architecture compliant with MVC 
+
+
+Addition of Controller Layer 
+
+	Change: Controller package with new classes
+		Supervisor
+		BaseController
+		MainMenuController
+		GameController
+		QuitController
+		RulesController
+
+	Referenced section: These classes did not exist in the original Class Diagram (p. 6) or Class List (p. 7–9) 
+
+	Reason: Controllers manage the logic between the Model (game state) and the View (pages). These handle input, game flow and transitions between screens which was not in the original diagram
+
+Addition of Supervisor 
+
+	Change: A new top-level Supervisor class coordinates which controller runs at any time. 
+	It is called from:
+		main()
+	It provides the following methods:
+		run_supervisor_loop(initial_controller: BaseController)
+
+	Referenced section: Not present in the original Class List (p. 7–9)
+
+	Reason: The Supervisor is used to implement the State pattern for our controllers. It manages switching between the controllers and exiting the game.
+
+
+Addition of View Layer 
+
+	Change: View package
+		BasePage
+		GamePage
+		MainMenuPage
+		RulesPage
+		QuitPage
+
+	Referenced section: Not found in the original Class Diagram (p. 6)
+
+	Reason: To separate presentation logic from game logic. This ensures each view class is responsible for rendering one screen or section of the UI. We use a BasePage abstract base class to share behaviour among the view classes while allowing specialization in child pages.
+
+Adjustments to the Game class
+	Change: 
+		checkForWinner(board) and endGame() explicitly return GameStatus instead of just an integer
+
+	Referenced section: Game class (p. 6)
+	Reason: Improve method consistency and align with controller-view interactions
+
+Adjustments to the Board class
+	Change:
+		removed updateBoard() method
+
+	Referenced section: Board class (p. 7-8)
+	Reason: updateBoard() in the Board class updates the displayed board in the GUI. Board is a model class and should not be updating the view in any way.
