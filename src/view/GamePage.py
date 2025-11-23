@@ -1,32 +1,26 @@
-from model.Game import Game
-from model.Board import Board
-from model.Piece import Piece
-from model.Player import Player
 from view.BasePage import BasePage
+from dto.GameDTO import GameDTO
 
 
 class GamePage(BasePage):
 
     PLAYER_COLOURS = {0: "\033[92m", 1: "\033[94m"}
 
-    def display_page(self, page_info: tuple[str, Game]):
-
-        err_msg = page_info[0]
-        game = page_info[1]
-
-        player = game.players[game.turn]
+    def display_page(self, page_info: GameDTO):
+        
         self.print_screen_clear()
-        print(err_msg)
-        print(f"Player {player.player_id} Turn")
-        print(
-            f"Select piece [{player.pieces[0].piece_id}-{player.pieces[-1].piece_id}]"
-        )
-        print(self.print_board_display(game))
+        print(page_info.error_msg)
+        print(f"Player {page_info.curr_player_id} Turn")
+        if page_info.curr_player_piece:
+            print(
+                f"Select piece [{page_info.curr_player_piece[0]}-{page_info.curr_player_piece[-1]}]"
+            )
+        print(self.print_board_display(page_info))
         print("[E] Exit")
 
-    def print_win_screen(self, winning_player: int, game: Game):
+    def print_win_screen(self, winning_player: int, dto: GameDTO):
         print(f"Player {winning_player} is Victorious")
-        print(self.print_board_display(game))
+        print(self.print_board_display(dto))
         print("[S] Start New Game")
         print("[M] Main Menu")
         print("[E] Exit")
@@ -35,44 +29,28 @@ class GamePage(BasePage):
         retrieved_input = input("Input: ")
         return retrieved_input
 
-    def print_board_display(self, game: Game):
-        board = game.board
+    def print_board_display(self, dto: GameDTO):
+        board_positions = dto.curr_board
         print_string = ""
 
-        print_string += f" {self.colourize_piece_id(game, board.positions[8])}   {self.colourize_piece_id(game, board.positions[1])}\n"
-        print_string += f"{self.colourize_piece_id(game, board.positions[7])}     {self.colourize_piece_id(game, board.positions[2])}\n"
-        print_string += f"   {self.colourize_piece_id(game, board.positions[0])}\n"
-        print_string += f"{self.colourize_piece_id(game, board.positions[6])}     {self.colourize_piece_id(game, board.positions[3])}\n"
-        print_string += f" {self.colourize_piece_id(game, board.positions[5])}   {self.colourize_piece_id(game, board.positions[4])}\n"
+        # Upper ring
+        print_string += f" {self.colourize_piece_id(dto, board_positions[8])}   {self.colourize_piece_id(dto, board_positions[1])}\n"
+        print_string += f"{self.colourize_piece_id(dto, board_positions[7])}     {self.colourize_piece_id(dto, board_positions[2])}\n"
+        # Center
+        print_string += f"   {self.colourize_piece_id(dto, board_positions[0])}\n"
+        # Lower ring
+        print_string += f"{self.colourize_piece_id(dto, board_positions[6])}     {self.colourize_piece_id(dto, board_positions[3])}\n"
+        print_string += f" {self.colourize_piece_id(dto, board_positions[5])}   {self.colourize_piece_id(dto, board_positions[4])}\n"
 
         return print_string
 
-    def get_piece_by_id(self, game_board: Board, piece_id: int) -> Piece:
-        for piece in game_board.pieces:
-            if piece.piece_id == piece_id:
-                return piece
-
-        # If no piece with the colour, returns None
-        return None
-
-    def get_player_for_piece(self, game: Game, piece: Piece) -> Player:
-        players = game.players
-
-        for player in players:
-            if player.is_owned(piece.piece_id):
-                return player
-
-        return None
-
-    def colourize_piece_id(self, game: Game, piece_id: int):
-
-        piece_at_pos = self.get_piece_by_id(game.board, piece_id)
-
-        if piece_at_pos is None:
-            return str(piece_id)
-
-        else:
-            player = self.get_player_for_piece(game, piece_at_pos)
+    def colourize_piece_id(self, dto: GameDTO, piece_id: int):
+        ownership = dto.piece_owners
+        
+        if piece_id in ownership:
+            player_id = ownership[piece_id]
             return (
-                f"{GamePage.PLAYER_COLOURS.get(player.player_id, '')}{piece_id}\033[0m"
+                f"{GamePage.PLAYER_COLOURS.get(player_id, '')}{piece_id}\033[0m"
             )
+        
+        return str(piece_id)
