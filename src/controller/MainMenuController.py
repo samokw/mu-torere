@@ -9,7 +9,7 @@ import sys
 class MainMenuController(BaseController):
     def run(self):
         page = MainMenu()
-        page.display_page((None, None))
+        page.display_page(None)
         page_input = None
         next_controller = None
 
@@ -30,10 +30,7 @@ class MainMenuController(BaseController):
                 # next_controller = None
             else:
                 page.display_page(
-                    (
-                        f"{page_input} is not a valid, please enter one of the displayed options",
-                        None,
-                    )
+                    f"{page_input} is not a valid, please enter one of the displayed options"
                 )
 
         return next_controller

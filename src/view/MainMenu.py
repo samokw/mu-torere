@@ -1,5 +1,4 @@
 from view.BasePage import BasePage
-from model.Game import Game
 
 
 class MainMenu(BasePage):
@@ -9,11 +8,10 @@ class MainMenu(BasePage):
         [I] Instructions
         [E] Exit"""
     
-    def display_page(self, page_info: tuple[str, Game]):
-        err_msg = page_info[0]
+    def display_page(self, page_info: str):
         
-        if err_msg is not None:
-            print(err_msg)
+        if page_info is not None:
+            print(page_info)
 
         print(MainMenu.main_menu_string)
 

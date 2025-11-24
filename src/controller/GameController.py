@@ -3,12 +3,31 @@ from view.GamePage import GamePage
 from model.GameStatus import GameStatus
 from controller.QuitController import QuitController
 from model.Game import Game
+from dto.GameDTO import GameDTO
 
 
 class GameController(BaseController):
 
     def __init__(self, game: Game):
         self.game = game
+
+    def _create_game_dto(self, err_msg: str) -> GameDTO:
+        game = self.game
+        current_player = game.players[game.turn]
+
+        # Create ownership map
+        piece_owners = {}
+        for player in game.players:
+            for piece in player.pieces:
+                piece_owners[piece.piece_id] = player.player_id
+
+        return GameDTO(
+            curr_player_id=str(current_player.player_id),
+            curr_board=game.board.positions,
+            error_msg=err_msg,
+            curr_player_piece=[p.piece_id for p in current_player.pieces],
+            piece_owners=piece_owners
+        )
 
     def run(self):
 
@@ -22,7 +41,7 @@ class GameController(BaseController):
             # NOTE: This approach to getting current player makes me sad
             current_player = game.players[game.turn]
 
-            game_page.display_page((err_msg, game))
+            game_page.display_page(self._create_game_dto(err_msg))
             retrieved_input = game_page.get_input()
 
             # Exit if entered E or e
@@ -61,7 +80,7 @@ class GameController(BaseController):
         # Second loop to decide what to do after game is won
         while game.status != GameStatus.InProgress:
             game_page.print_win_screen(
-                1 if game.status == GameStatus.WonByPlayer1 else 2, game
+                1 if game.status == GameStatus.WonByPlayer1 else 2, self._create_game_dto("")
             )
             final_input = game_page.get_input()
 
