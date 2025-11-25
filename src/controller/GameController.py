@@ -26,7 +26,7 @@ class GameController(BaseController):
             curr_board=game.board.positions,
             error_msg=err_msg,
             curr_player_piece=[p.piece_id for p in current_player.pieces],
-            piece_owners=piece_owners
+            piece_owners=piece_owners,
         )
 
     def run(self):
@@ -80,7 +80,8 @@ class GameController(BaseController):
         # Second loop to decide what to do after game is won
         while game.status != GameStatus.InProgress:
             game_page.print_win_screen(
-                1 if game.status == GameStatus.WonByPlayer1 else 2, self._create_game_dto("")
+                1 if game.status == GameStatus.WonByPlayer1 else 2,
+                self._create_game_dto(""),
             )
             final_input = game_page.get_input()
 

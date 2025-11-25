@@ -7,9 +7,9 @@ class MainMenu(BasePage):
         [L] Load Game
         [I] Instructions
         [E] Exit"""
-    
+
     def display_page(self, page_info: str):
-        
+
         if page_info is not None:
             print(page_info)
 

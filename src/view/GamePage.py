@@ -7,7 +7,7 @@ class GamePage(BasePage):
     PLAYER_COLOURS = {0: "\033[92m", 1: "\033[94m"}
 
     def display_page(self, page_info: GameDTO):
-        
+
         self.print_screen_clear()
         print(page_info.error_msg)
         print(f"Player {page_info.curr_player_id} Turn")
@@ -46,11 +46,9 @@ class GamePage(BasePage):
 
     def colourize_piece_id(self, dto: GameDTO, piece_id: int):
         ownership = dto.piece_owners
-        
+
         if piece_id in ownership:
             player_id = ownership[piece_id]
-            return (
-                f"{GamePage.PLAYER_COLOURS.get(player_id, '')}{piece_id}\033[0m"
-            )
-        
+            return f"{GamePage.PLAYER_COLOURS.get(player_id, '')}{piece_id}\033[0m"
+
         return str(piece_id)

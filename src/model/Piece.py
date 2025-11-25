@@ -13,7 +13,7 @@ class Piece:
 
     def __str__(self):
         return "Piece #" + str(self.piece_id)
-    
+
     @property
     def player_id(self) -> int:
         return self.__player_id
