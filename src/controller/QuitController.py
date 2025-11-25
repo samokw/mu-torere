@@ -3,6 +3,7 @@ import sys
 from controller.BaseController import BaseController
 from model.Game import Game
 from view.QuitPage import QuitPage
+from view.View import View
 
 
 class QuitController(BaseController):
@@ -10,18 +11,18 @@ class QuitController(BaseController):
     def __init__(self, game: Game):
         self.game = game
 
-    def run(self):
+    def run(self, views: list[View]):
 
-        quit_page = QuitPage()
+        retrieved_input = ""
+        while not (retrieved_input == "y" or retrieved_input == "n"):
+            for view in views:
+                view.display_quit_page()
+            retrieved_input = self.wait_for_next_action(views)
+            retrieved_input = retrieved_input.lower()
 
-        input = ""
-        while not (input == "y" or input == "n"):
-            quit_page.display_page(None)
-            retrieved_input = quit_page.get_input()
-            input = retrieved_input.lower()
-
-        if input == "y":
-            successful_save = self.game.save_game()
-            quit_page.print_save_status(successful_save)
+        if retrieved_input == "y":
+            save_status = self.game.save_game()
+            for view in views:
+                view.display_save_status(save_status)
 
         sys.exit(1)

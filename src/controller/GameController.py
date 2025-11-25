@@ -4,6 +4,7 @@ from dto.GameDTO import GameDTO
 from model.Game import Game
 from model.GameStatus import GameStatus
 from view.GamePage import GamePage
+from view.View import View
 
 
 class GameController(BaseController):
@@ -29,20 +30,21 @@ class GameController(BaseController):
             piece_owners=piece_owners,
         )
 
-    def run(self):
+    def run(self, views: list[View]):
 
         # Displays a game page with the given game and continues
         # prompting the user for input until they select to return
         # to the menu.
         game = self.game
-        game_page = GamePage()
         err_msg = ""
         while game.status == GameStatus.InProgress:
             # NOTE: This approach to getting current player makes me sad
             current_player = game.players[game.turn]
 
-            game_page.display_page(self._create_game_dto(err_msg))
-            retrieved_input = game_page.get_input()
+            # Display page and get input
+            for view in views:
+                view.display_game_page(err_msg, self._create_game_dto(err_msg))
+            retrieved_input = self.wait_for_next_action(views)
 
             # Exit if entered E or e
             if retrieved_input.lower() == "e":
@@ -79,11 +81,11 @@ class GameController(BaseController):
 
         # Second loop to decide what to do after game is won
         while game.status != GameStatus.InProgress:
-            game_page.print_win_screen(
-                1 if game.status == GameStatus.WonByPlayer1 else 2,
-                self._create_game_dto(""),
-            )
-            final_input = game_page.get_input()
+            for view in views:
+                view.display_victory_page(
+                    err_msg, game.status, self._create_game_dto("")
+                )
+            final_input = self.wait_for_next_action(views)
 
             if final_input.lower() == "s":
                 game = Game()
