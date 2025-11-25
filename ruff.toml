@@ -1,5 +1,7 @@
 [lint]
 select = [
+    # Pylint
+    "PL",
     # Pyflakes
     "F",
     # flake8-bugbear
@@ -8,12 +10,8 @@ select = [
     "SIM",
     # isort
     "I",
-    # flake8-bandit
-    "S",
     # flake8-builtins
     "A",
-    # flake8-django
-    "DJ",
     # flake8-return
     "RET",
     # pylint errors
