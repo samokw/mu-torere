@@ -1,12 +1,14 @@
 from controller.MainMenuController import MainMenuController
 from controller.Supervisor import Supervisor
+from view.TerminalView import TerminalView
 
 
 def main():
 
     # Runs the supervisor, starting from a MainMenuController
     supervisor = Supervisor()
-    supervisor.run_supervisor_loop(MainMenuController())
+    views = [TerminalView()]
+    supervisor.run_supervisor_loop(MainMenuController(), views)
 
 
 if __name__ == "__main__":

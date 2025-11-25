@@ -1,8 +1,11 @@
 from controller.BaseController import BaseController
+from view.View import View
 
 
 class Supervisor:
-    def run_supervisor_loop(self, initial_controller: BaseController):
+    def run_supervisor_loop(
+        self, initial_controller: BaseController, views: list[View]
+    ):
         """
         Run the passed controller and then continue running whatever controller is
         returned from the previous one, until no controller is returned.
@@ -18,5 +21,5 @@ class Supervisor:
         while True:
             if controller is None:
                 controller = initial_controller
-            new_controller = controller.run()
+            new_controller = controller.run(views)
             controller = new_controller
