@@ -1,5 +1,5 @@
-from controller.Supervisor import Supervisor
 from controller.GameController import GameController
+from controller.Supervisor import Supervisor
 from model.Game import Game
 
 

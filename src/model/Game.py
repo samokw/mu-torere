@@ -1,9 +1,8 @@
-from model.Board import Board
-from model.Player import Player
-from model.Piece import Piece
-from model.GameStatus import GameStatus
-
 import random
+
+from model.Board import Board
+from model.GameStatus import GameStatus
+from model.Player import Player
 
 SAVE_FILE_NAME = "MuTorereSave.txt"
 
@@ -38,7 +37,7 @@ class Game:
 
         try:
             opened_file = open(SAVE_FILE_NAME, "w")
-        except IOError as err:
+        except IOError:
             return False
 
         lines_to_write = []
@@ -100,7 +99,7 @@ class Game:
     def load_game(self) -> "Game":
         try:
             opened_file = open(SAVE_FILE_NAME, "r")
-        except IOError as err:
+        except IOError:
             return None
 
         read_lines = opened_file.readlines()

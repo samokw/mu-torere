@@ -1,9 +1,9 @@
 from controller.BaseController import BaseController
-from view.GamePage import GamePage
-from model.GameStatus import GameStatus
 from controller.QuitController import QuitController
-from model.Game import Game
 from dto.GameDTO import GameDTO
+from model.Game import Game
+from model.GameStatus import GameStatus
+from view.GamePage import GamePage
 
 
 class GameController(BaseController):
@@ -89,8 +89,8 @@ class GameController(BaseController):
                 game.start_game(game.coin_toss())
                 return GameController(game)
 
-            elif final_input.lower() == "m":
+            if final_input.lower() == "m":
                 return None
 
-            elif final_input.lower() == "e":
+            if final_input.lower() == "e":
                 return QuitController(game)

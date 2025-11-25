@@ -1,0 +1,38 @@
+[lint]
+select = [
+    # Pyflakes
+    "F",
+    # flake8-bugbear
+    "B",
+    # flake8-simplify
+    "SIM",
+    # isort
+    "I",
+    # flake8-bandit
+    "S",
+    # flake8-builtins
+    "A",
+    # flake8-django
+    "DJ",
+    # flake8-return
+    "RET",
+    # pylint errors
+    "PLE",
+    # pylint warnings
+    "PLW",
+    # pylint refactors
+    "PLR",
+    # flake8-type-checking
+    "TC",
+    # flake8-use-pathlib
+    "PTH",
+    # flake8-tidy-imports
+    "TID",
+    # flake8-blind-exception
+    "BLE",
+]
+ignore = [
+
+    # Line too long    
+    "E501",
+]

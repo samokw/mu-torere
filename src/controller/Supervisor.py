@@ -1,5 +1,4 @@
 from controller.BaseController import BaseController
-from model.Game import Game
 
 
 class Supervisor:

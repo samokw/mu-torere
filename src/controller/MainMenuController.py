@@ -1,9 +1,10 @@
-from controller.BaseController import BaseController
-from controller.RuleController import RuleController
-from controller.GameController import GameController
-from view.MainMenu import MainMenu
-from model.Game import Game
 import sys
+
+from controller.BaseController import BaseController
+from controller.GameController import GameController
+from controller.RuleController import RuleController
+from model.Game import Game
+from view.MainMenu import MainMenu
 
 
 class MainMenuController(BaseController):

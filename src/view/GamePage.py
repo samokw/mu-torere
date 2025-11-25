@@ -1,5 +1,5 @@
-from view.BasePage import BasePage
 from dto.GameDTO import GameDTO
+from view.BasePage import BasePage
 
 
 class GamePage(BasePage):

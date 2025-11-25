@@ -1,6 +1,5 @@
-from controller.Supervisor import Supervisor
 from controller.MainMenuController import MainMenuController
-from model.Game import Game
+from controller.Supervisor import Supervisor
 
 
 def main():
