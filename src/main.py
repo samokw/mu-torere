@@ -1,7 +1,7 @@
 from controller.MainMenuController import MainMenuController
 from controller.Supervisor import Supervisor
 from view.TerminalView import TerminalView
-from view.PygameView import PygameView
+from view.gui.PygameView import PygameView
 
 
 def main():

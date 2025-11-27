@@ -30,7 +30,7 @@ class MainMenuController(BaseController):
                 next_controller = GameController(loaded_game)
             elif page_input.upper() == "I":
                 next_controller = RuleController(None)
-            elif page_input.upper() == "E":
+            elif page_input.upper() == "QUIT_GAME":
                 sys.exit(1)
                 # next_controller = None
             else:
