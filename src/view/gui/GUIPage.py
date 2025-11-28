@@ -33,3 +33,7 @@ class GUIPage(ABC):
                     return button.on_click()
 
         return None
+
+    @abstractmethod
+    def redraw_if_needed(self):
+        pass

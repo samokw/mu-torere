@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from view.View import View
 import time
 
-INPUT_POLL_DELAY_SECONDS = 0.1
+INPUT_POLL_DELAY_SECONDS = 1.0 / 30.0
 
 
 class BaseController(ABC):
@@ -15,6 +15,7 @@ class BaseController(ABC):
         retrieved_input = None
         while not retrieved_input:
             for view in views:
+                view.redraw_if_needed()
                 retrieved_input = view.get_next_action()
             time.sleep(INPUT_POLL_DELAY_SECONDS)
 

@@ -1,85 +1,94 @@
 import pygame
 from view.gui.GUIPage import GUIPage
-from view.gui.Button import Button
+from view.gui.Button import Button, ButtonInfo
+from view.gui.Text import Text
 
+MAIN_MENU_TEXT = [("Mu-Torere", 48), ("A classic game of strategy", 30)]
+TEXT_OFFSET = 10
+MAIN_MENU_BUTTONS = [
+    ButtonInfo(
+        "Start Game", pygame.Color("forestgreen"), pygame.Color("white"), "START_GAME"
+    ),
+    ButtonInfo(
+        "Load Game", pygame.Color("forestgreen"), pygame.Color("white"), "LOAD_GAME"
+    ),
+    ButtonInfo(
+        "Read Rules", pygame.Color("forestgreen"), pygame.Color("white"), "READ_RULES"
+    ),
+    ButtonInfo(
+        "Quit Game", pygame.Color("forestgreen"), pygame.Color("white"), "QUIT_GAME"
+    ),
+]
 
-class ActionButton(Button):
-    def __init__(self, pos, width, height, action: str):
-        super().__init__(pos, width, height)
-        self.action = action
-
-    def on_click(self):
-        return self.action
+BUTTON_FROM_TITLE_OFFSET = 40
+BUTTON_SIZE = (200, 40)
+BUTTON_OFFSET = 20
 
 
 class MainMenuGUI(GUIPage):
 
     screen: pygame.Surface
+    buttons: list[Button]
+    text: list[Text]
 
     def __init__(self, screen: pygame.Surface):
         self.screen = screen
         self.buttons = []
+        self.text = []
 
     def display(self):
         # Create a background
-        background = pygame.Surface(self.screen.get_size())
-        background = background.convert()
-        background.fill(pygame.Color("white"))
+        self.screen.fill(pygame.Color("white"))
 
         # Create and write some text!
-        title_font = pygame.font.Font(None, 48)
-        subtitle_font = pygame.font.Font(None, 30)
-        title = title_font.render("Mu-Torere", False, pygame.Color("black"))
-        subtitle = subtitle_font.render(
-            "A game of strategy and wit and stuff like that",
-            True,
-            pygame.Color("black"),
-        )
+        next_text_height = self.screen.get_rect().top
 
-        title_pos = title.get_rect()
-        title_pos.centerx = background.get_rect().centerx
-        subtitle_pos = subtitle.get_rect()
-        subtitle_pos.centerx = background.get_rect().centerx
-        subtitle_pos.centery = background.get_rect().top + title.get_height()
+        for text_item in MAIN_MENU_TEXT:
+
+            self.text.append(
+                Text(
+                    (
+                        self.screen.get_rect().centerx,
+                        next_text_height + (text_item[1] / 2),
+                    ),
+                    text_item[1],
+                    text_item[0],
+                    pygame.Color("black"),
+                )
+            )
+
+            next_text_height = next_text_height + text_item[1] + TEXT_OFFSET
+
+        for text in self.text:
+            text.draw(self.screen)
 
         # Create main menu buttons
-        self._add_button(
-            ActionButton(
-                (background.get_rect().centerx, background.get_rect().top),
-                200,
-                50,
-                "QUIT_GAME",
-            )
+        next_button_pos = (
+            self.screen.get_rect().centerx,
+            next_text_height + BUTTON_FROM_TITLE_OFFSET,
         )
-        self._add_button(
-            ActionButton(
-                (background.get_rect().centerx, background.get_rect().top),
-                200,
-                50,
-                "START_GAME",
+        for button_info in MAIN_MENU_BUTTONS:
+            self._add_button(
+                Button(next_button_pos, BUTTON_SIZE[0], BUTTON_SIZE[1], button_info)
             )
-        )
-        self._add_button(
-            ActionButton(
-                (background.get_rect().centerx, background.get_rect().top),
-                200,
-                50,
-                "LOAD_GAME",
+
+            next_button_pos = (
+                next_button_pos[0],
+                next_button_pos[1] + BUTTON_SIZE[1] + BUTTON_OFFSET,
             )
-        )
-        self._add_button(
-            ActionButton(
-                (background.get_rect().centerx, background.get_rect().top),
-                200,
-                50,
-                "READ_RULES",
-            )
-        )
+        for button in self.buttons:
+            button.draw(self.screen)
 
         # Put them on the background and the background on the screen
-        background.blit(title, title_pos)
-        background.blit(subtitle, subtitle_pos)
-        self.screen.blit(background, (0, 0))
+        pygame.display.flip()
+
+    def redraw_if_needed(self):
+        for text in self.text:
+            text.draw(self.screen)
+
+        for button in self.buttons:
+            button.draw(self.screen)
+
         pygame.display.flip()
 
     def check_for_action(self):

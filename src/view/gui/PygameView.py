@@ -42,3 +42,6 @@ class PygameView(View):
 
     def get_next_action(self) -> str | None:
         return self.current_gui.check_for_action()
+
+    def redraw_if_needed(self):
+        self.current_gui.redraw_if_needed()

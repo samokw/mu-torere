@@ -51,3 +51,7 @@ class View(ABC):
     @abstractmethod
     def get_next_action(self) -> str | None:
         pass
+
+    @abstractmethod
+    def redraw_if_needed(self):
+        pass
