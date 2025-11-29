@@ -4,29 +4,33 @@ from view.Action import Action, ActionType
 from view.gui.Button import Button, ButtonInfo
 from view.gui.GUIPage import GUIPage
 from view.gui.Text import Text
+from view.gui.Theme import TextStyles, ThemeColours
 
 RULES_TEXT = [
-    ("", 30),
-    ("Instructions for Mu-Torere", 48),
+    ("", TextStyles.header_1()),
+    (
+        "Instructions for Mu-Torere",
+        TextStyles.header_2(),
+    ),
     (
         "Mu Torere - Players take turns moving their pieces to empty adjacent slots or the",
-        30,
+        TextStyles.paragraph(),
     ),
     (
         "middle if flanked by an emnemy piece. To win the enemy must have no availble moves.",
-        30,
+        TextStyles.paragraph(),
     ),
     (
         "How to play - Select piece owned by you with a valid move available.",
-        30,
+        TextStyles.paragraph(),
     ),
 ]
 TEXT_OFFSET = 10
 RULES_BUTTONS = [
     ButtonInfo(
         "Back to Menu",
-        pygame.Color("darkred"),
-        pygame.Color("white"),
+        ThemeColours.RETURN_BUTTON_COLOUR,
+        ThemeColours.BUTTON_TEXT_COLOUR,
         Action(ActionType.GO_BACK),
     )
 ]
@@ -60,15 +64,14 @@ class RulesPageGUI(GUIPage):
                 Text(
                     (
                         self.screen.get_rect().centerx,
-                        next_text_height + (text_item[1] / 2),
+                        next_text_height + (text_item[1].height / 2),
                     ),
                     text_item[1],
                     text_item[0],
-                    pygame.Color("black"),
                 )
             )
 
-            next_text_height = next_text_height + text_item[1] + TEXT_OFFSET
+            next_text_height = next_text_height + text_item[1].height + TEXT_OFFSET
 
         # Create main menu buttons
         next_button_pos = (
