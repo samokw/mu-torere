@@ -1,5 +1,4 @@
 from controller.BaseController import BaseController
-from view.RulesPage import RulesPage
 from view.View import View
 
 
@@ -15,4 +14,3 @@ class RuleController(BaseController):
         self.wait_for_next_action(views)
 
         # Returns None to indicate no next controller, return to previous
-        return None

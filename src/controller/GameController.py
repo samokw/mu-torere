@@ -3,7 +3,6 @@ from controller.QuitController import QuitController
 from dto.GameDTO import GameDTO
 from model.Game import Game
 from model.GameStatus import GameStatus
-from view.GamePage import GamePage
 from view.View import View
 
 

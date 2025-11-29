@@ -1,22 +1,36 @@
 import pygame
-from view.gui.GUIPage import GUIPage
+
+from view.Action import Action, ActionType
 from view.gui.Button import Button, ButtonInfo
+from view.gui.GUIPage import GUIPage
 from view.gui.Text import Text
 
 MAIN_MENU_TEXT = [("Mu-Torere", 48), ("A classic game of strategy", 30)]
 TEXT_OFFSET = 10
 MAIN_MENU_BUTTONS = [
     ButtonInfo(
-        "Start Game", pygame.Color("forestgreen"), pygame.Color("white"), "START_GAME"
+        "Start Game",
+        pygame.Color("forestgreen"),
+        pygame.Color("white"),
+        Action(ActionType.START_NEW_GAME),
     ),
     ButtonInfo(
-        "Load Game", pygame.Color("forestgreen"), pygame.Color("white"), "LOAD_GAME"
+        "Load Game",
+        pygame.Color("forestgreen"),
+        pygame.Color("white"),
+        Action(ActionType.LOAD_GAME),
     ),
     ButtonInfo(
-        "Read Rules", pygame.Color("forestgreen"), pygame.Color("white"), "READ_RULES"
+        "Read Rules",
+        pygame.Color("forestgreen"),
+        pygame.Color("white"),
+        Action(ActionType.READ_RULES),
     ),
     ButtonInfo(
-        "Quit Game", pygame.Color("forestgreen"), pygame.Color("white"), "QUIT_GAME"
+        "Quit Game",
+        pygame.Color("forestgreen"),
+        pygame.Color("white"),
+        Action(ActionType.QUIT_GAME),
     ),
 ]
 
@@ -91,6 +105,6 @@ class MainMenuGUI(GUIPage):
 
         pygame.display.flip()
 
-    def check_for_action(self):
+    def check_for_action(self) -> Action | None:
         button_action = self._get_clicked_button_action()
         return button_action

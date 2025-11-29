@@ -1,9 +1,12 @@
-from view.View import View
-from view.gui.Button import Button
-from view.gui.MainMenuGUI import MainMenuGUI
-from view.gui.GUIPage import GUIPage
-from dto.GameDTO import GameDTO
 import pygame
+
+from dto.GameDTO import GameDTO
+from view.Action import Action
+from view.gui.Button import Button
+from view.gui.GUIPage import GUIPage
+from view.gui.MainMenuGUI import MainMenuGUI
+from view.gui.RulesPageGUI import RulesPageGUI
+from view.View import View
 
 SCREEN_SIZE = (1280, 720)
 
@@ -26,7 +29,12 @@ class PygameView(View):
         self.current_gui.display()
 
     def display_rules(self):
-        pass
+        """
+        Displays the rules!
+        """
+        print("Displaying rules!")
+        self.current_gui = RulesPageGUI(self.screen)
+        self.current_gui.display()
 
     def display_quit_page(self):
         pass
@@ -40,7 +48,7 @@ class PygameView(View):
     def display_victory_page(self, err_msg, game_status, game_data):
         pass
 
-    def get_next_action(self) -> str | None:
+    def get_next_action(self) -> Action | None:
         return self.current_gui.check_for_action()
 
     def redraw_if_needed(self):

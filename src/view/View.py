@@ -1,6 +1,8 @@
 from abc import ABC, abstractmethod
+
 from dto.GameDTO import GameDTO
 from model.GameStatus import GameStatus
+from view.Action import Action
 
 
 class View(ABC):
@@ -49,7 +51,7 @@ class View(ABC):
         pass
 
     @abstractmethod
-    def get_next_action(self) -> str | None:
+    def get_next_action(self) -> Action | None:
         pass
 
     @abstractmethod

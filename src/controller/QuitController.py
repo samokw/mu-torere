@@ -2,7 +2,6 @@ import sys
 
 from controller.BaseController import BaseController
 from model.Game import Game
-from view.QuitPage import QuitPage
 from view.View import View
 
 

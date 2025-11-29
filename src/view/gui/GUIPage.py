@@ -1,6 +1,8 @@
-import pygame
 from abc import ABC, abstractmethod
 
+import pygame
+
+from view.Action import Action
 from view.gui.Button import Button
 
 
@@ -13,7 +15,7 @@ class GUIPage(ABC):
         pass
 
     @abstractmethod
-    def check_for_action(self):
+    def check_for_action(self) -> Action | None:
         pass
 
     def _get_click_pos(self) -> tuple[int, int] | None:
@@ -25,7 +27,7 @@ class GUIPage(ABC):
     def _add_button(self, new_button):
         self.buttons.append(new_button)
 
-    def _get_clicked_button_action(self) -> str | None:
+    def _get_clicked_button_action(self) -> Action | None:
         click_pos = self._get_click_pos()
         if click_pos:
             for button in self.buttons:

@@ -1,5 +1,5 @@
-from view.View import View
 from dto.GameDTO import GameDTO
+from view.View import View
 
 
 class TerminalView(View):
