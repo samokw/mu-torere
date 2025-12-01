@@ -128,7 +128,7 @@ class GamePageGUI(GUIPage):
         )
 
         # display buttons for options when game is over
-        if self.winning_player != 0:
+        if self.winning_player == 1 or self.winning_player == 2:
             for but_info in GAME_OVER_BUTTONS:
                 self._add_button(Button(next_button_pos, BUTTON_SIZE[0], BUTTON_SIZE[1], but_info))
                 next_button_pos = (
