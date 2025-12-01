@@ -186,22 +186,22 @@ class GamePageGUI(GUIPage):
                     return button.on_click()
                 
     def get_xy_from_position(self, space: tuple[BoardPosition, int], centerx, centery):
-        if space[0] == BoardPosition.TOP_RIGHT:
+        if space[0] == BoardPosition.TopRight:
             curr_pos = (centerx + 0.5 * BOARDSPACE_OFFSET_HOR, centery - BOARD_RADIUS)
-        elif space[0] == BoardPosition.RIGHT_TOP:
+        elif space[0] == BoardPosition.RightTop:
             curr_pos = (centerx + BOARD_RADIUS, centery - 0.5 * BOARDSPACE_OFFSET_VERT)
-        elif space[0] == BoardPosition.RIGHT_BOTTOM:
+        elif space[0] == BoardPosition.RightBottom:
             curr_pos = (centerx + BOARD_RADIUS, centery + 0.5 * BOARDSPACE_OFFSET_VERT)
-        elif space[0] == BoardPosition.BOTTOM_RIGHT:
+        elif space[0] == BoardPosition.BottomRight:
             curr_pos = (centerx + 0.5 * BOARDSPACE_OFFSET_HOR, centery + BOARD_RADIUS)
-        elif space[0] == BoardPosition.BOTTOM_LEFT:
+        elif space[0] == BoardPosition.BottomLeft:
             curr_pos = (centerx - 0.5 * BOARDSPACE_OFFSET_HOR, centery + BOARD_RADIUS)
-        elif space[0] == BoardPosition.LEFT_BOTTOM:
+        elif space[0] == BoardPosition.LeftBottom:
             curr_pos = (centerx - BOARD_RADIUS, centery + 0.5 * BOARDSPACE_OFFSET_VERT)
-        elif space[0] == BoardPosition.LEFT_TOP:
+        elif space[0] == BoardPosition.LeftTop:
             curr_pos = (centerx - BOARD_RADIUS, centery - 0.5 * BOARDSPACE_OFFSET_VERT)
-        elif space[0] == BoardPosition.TOP_LEFT:
+        elif space[0] == BoardPosition.TopLeft:
             curr_pos = (centerx - 0.5 * BOARDSPACE_OFFSET_HOR, centery - BOARD_RADIUS)
-        elif space[0] == BoardPosition.CENTER:
+        elif space[0] == BoardPosition.Middle:
             curr_pos = (centerx, centery)
         return curr_pos
