@@ -3,7 +3,7 @@ from dataclasses import dataclass
 import pygame
 
 from view.Action import Action, ActionType
-from view.Postition import Position
+from utils.BoardPosition import BoardPosition
 
 
 # @dataclass
@@ -18,7 +18,7 @@ class BoardSpace:
     rect: pygame.Rect
 
     def __init__(
-        self, pos: tuple[int, int], board_position: Position, radius: int, color: pygame.Color
+        self, pos: tuple[int, int], board_position: BoardPosition, radius: int, color: pygame.Color
     ):
         self.pos = pos
         self.board_position = board_position

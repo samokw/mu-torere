@@ -5,14 +5,16 @@ from view.gui.Button import Button, ButtonInfo
 from view.gui.GUIPage import GUIPage
 from view.gui.Text import Text
 from dto.GameDTO import GameDTO
-from view.Postition import Position
+from utils.BoardPosition import BoardPosition
 from view.gui.BoardSpace import BoardSpace
 from model.GameStatus import GameStatus
+from view.gui.TextInfo import TextInfo
+from view.gui.Theme import TextStyles, ThemeColours
 
 BOARD_PADDING = 40
 BUTTON_OFFSET = 10
 SCREEN_PADDING = 50
-FONT_SIZE = 30
+FONT_SIZE = TextStyles.paragraph().height
 BOARDSPACE_OFFSET_VERT = 50
 BOARDSPACE_OFFSET_HOR = 50
 #board radius refers to the distance between the center of board and the board spaces
@@ -29,8 +31,8 @@ BUTTON_SIZE = (100, 20)
 GAME_BUTTONS = [
     ButtonInfo(
         "Exit Game",
-        pygame.Color("forestgreen"),
-        pygame.Color("white"),
+        ThemeColours.POSITIVE_BUTTON_COLOUR,
+        ThemeColours.BUTTON_TEXT_COLOUR,
         Action(ActionType.QUIT_GAME),
     )
 ]
@@ -38,14 +40,14 @@ GAME_BUTTONS = [
 GAME_OVER_BUTTONS = [
     ButtonInfo(
         "Start New Game",
-        pygame.Color("forestgreen"),
-        pygame.Color("white"),
+        ThemeColours.POSITIVE_BUTTON_COLOUR,
+        ThemeColours.BUTTON_TEXT_COLOUR,
         Action(ActionType.START_NEW_GAME),
     ),
     ButtonInfo(
         "Main Menu",
-        pygame.Color("forestgreen"),
-        pygame.Color("white"),
+        ThemeColours.POSITIVE_BUTTON_COLOUR,
+        ThemeColours.BUTTON_TEXT_COLOUR,
         Action(ActionType.GO_BACK),
     )
 ]
@@ -61,10 +63,10 @@ class GamePageGUI(GUIPage):
         self.game_status = game_status
 
         if game_status is None:
-            # values of Position enum correspond to the id of the piece that starts in that position
-            self.board_space_map = [[p, p.value] for p in Position]
+            # values of BoardPosition enum correspond to the id of the piece that starts in that position
+            self.board_space_map = [[p, p.value] for p in BoardPosition]
         else:
-            self.board_space_map = [[p, game_status.curr_board[p.value]] for p in Position]
+            self.board_space_map = [[p, game_status.curr_board[p.value]] for p in BoardPosition]
 
         
         # self._add_button(
@@ -73,7 +75,7 @@ class GamePageGUI(GUIPage):
         self.board_spaces = []
         self.text = []
         self.buttons = []
-        self.winning_player = self.game_status.status
+        self.winning_player = self.game_status.winning_player
 
     def display(self):
         # Create a background
@@ -81,7 +83,7 @@ class GamePageGUI(GUIPage):
         centerx = self.screen.get_rect().centerx
         centery = self.screen.get_rect().centery
 
-        if self.winning_player == GameStatus.InProgress or self.winning_player is None:
+        if self.winning_player == 0 or self.winning_player is None:
             # Display text
             self.text.append(
                 Text((centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
@@ -93,7 +95,7 @@ class GamePageGUI(GUIPage):
             self.text.append(
             Text((centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
                   FONT_SIZE,
-                  "Player " + str(self.winning_player.value) + " has won!",
+                  "Player " + str(self.winning_player) + " has won!",
                   pygame.Color("black"))
             )
 
@@ -128,7 +130,7 @@ class GamePageGUI(GUIPage):
         )
 
         # display buttons for options when game is over
-        if self.winning_player != GameStatus.InProgress:
+        if self.winning_player != 0:
             for but_info in GAME_OVER_BUTTONS:
                 self._add_button(Button(next_button_pos, BUTTON_SIZE[0], BUTTON_SIZE[1], but_info))
                 next_button_pos = (
@@ -185,23 +187,23 @@ class GamePageGUI(GUIPage):
                 if button.check_click_bounds(click_pos):
                     return button.on_click()
                 
-    def get_xy_from_position(self, space: tuple[Position, int], centerx, centery):
-        if space[0] == Position.TOP_RIGHT:
+    def get_xy_from_position(self, space: tuple[BoardPosition, int], centerx, centery):
+        if space[0] == BoardPosition.TOP_RIGHT:
             curr_pos = (centerx + 0.5 * BOARDSPACE_OFFSET_HOR, centery - BOARD_RADIUS)
-        elif space[0] == Position.RIGHT_TOP:
+        elif space[0] == BoardPosition.RIGHT_TOP:
             curr_pos = (centerx + BOARD_RADIUS, centery - 0.5 * BOARDSPACE_OFFSET_VERT)
-        elif space[0] == Position.RIGHT_BOTTOM:
+        elif space[0] == BoardPosition.RIGHT_BOTTOM:
             curr_pos = (centerx + BOARD_RADIUS, centery + 0.5 * BOARDSPACE_OFFSET_VERT)
-        elif space[0] == Position.BOTTOM_RIGHT:
+        elif space[0] == BoardPosition.BOTTOM_RIGHT:
             curr_pos = (centerx + 0.5 * BOARDSPACE_OFFSET_HOR, centery + BOARD_RADIUS)
-        elif space[0] == Position.BOTTOM_LEFT:
+        elif space[0] == BoardPosition.BOTTOM_LEFT:
             curr_pos = (centerx - 0.5 * BOARDSPACE_OFFSET_HOR, centery + BOARD_RADIUS)
-        elif space[0] == Position.LEFT_BOTTOM:
+        elif space[0] == BoardPosition.LEFT_BOTTOM:
             curr_pos = (centerx - BOARD_RADIUS, centery + 0.5 * BOARDSPACE_OFFSET_VERT)
-        elif space[0] == Position.LEFT_TOP:
+        elif space[0] == BoardPosition.LEFT_TOP:
             curr_pos = (centerx - BOARD_RADIUS, centery - 0.5 * BOARDSPACE_OFFSET_VERT)
-        elif space[0] == Position.TOP_LEFT:
+        elif space[0] == BoardPosition.TOP_LEFT:
             curr_pos = (centerx - 0.5 * BOARDSPACE_OFFSET_HOR, centery - BOARD_RADIUS)
-        elif space[0] == Position.CENTER:
+        elif space[0] == BoardPosition.CENTER:
             curr_pos = (centerx, centery)
         return curr_pos
