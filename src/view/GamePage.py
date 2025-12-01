@@ -18,6 +18,7 @@ class GamePage(BasePage):
             )
         print(self.print_board_display(page_info))
         print("[E] Exit")
+        print("Input: ", end="")
 
     def print_win_screen(self, winning_player: int, dto: GameDTO):
         print(f"Player {winning_player} is Victorious")
@@ -25,6 +26,7 @@ class GamePage(BasePage):
         print("[S] Start New Game")
         print("[M] Main Menu")
         print("[E] Exit")
+        print("Input: ", end="")
 
     def get_input(self):
         retrieved_input = non_blocking_input()

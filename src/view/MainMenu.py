@@ -7,7 +7,8 @@ class MainMenu(BasePage):
         [S] Start Game
         [L] Load Game
         [I] Instructions
-        [E] Exit"""
+        [E] Exit
+    Input: """
 
     def display_page(self, page_info: str):
 

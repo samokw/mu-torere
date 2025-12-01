@@ -10,6 +10,7 @@ class QuitPage(BasePage):
         print("Would you like to save?")
         print("[Y] Yes")
         print("[N] No")
+        print("Input: ", end="")
 
     def get_input(self):
         return non_blocking_input()
