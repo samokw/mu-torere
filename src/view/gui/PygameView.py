@@ -41,15 +41,15 @@ class PygameView(View):
     def display_quit_page(self):
         pass
 
-    def display_game_page(self, err_msg: str, winning_player: GameStatus, game_data: GameDTO):
-        self.current_gui = GamePageGUI(self.screen, game_data, winning_player)
+    def display_game_page(self, err_msg: str, game_data: GameDTO):
+        self.current_gui = GamePageGUI(self.screen, game_data)
         self.current_gui.display()
 
     def display_save_status(self, status):
         pass
 
     def display_victory_page(self, err_msg, game_status, game_data):
-        self.current_gui = GamePageGUI(self.screen, game_data, game_status)
+        self.current_gui = GamePageGUI(self.screen, game_data)
         self.current_gui.display()
 
     def get_next_action(self) -> Action | None:

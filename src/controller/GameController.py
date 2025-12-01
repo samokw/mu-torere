@@ -28,6 +28,7 @@ class GameController(BaseController):
             error_msg=err_msg,
             curr_player_piece=[p.piece_id for p in current_player.pieces],
             piece_owners=piece_owners,
+            status=game.status
         )
 
     def run(self, views: list[View]):
@@ -43,8 +44,9 @@ class GameController(BaseController):
 
             # Display page and get input
             for view in views:
-                view.display_game_page(err_msg, game.status, self._create_game_dto(err_msg)) # using game's status attribute in view??
+                view.display_game_page(err_msg, self._create_game_dto(err_msg)) # using game's status attribute in view??
             retrieved_input = self.wait_for_next_action(views)
+            print(f"retrieved input: {retrieved_input}")
 
             # Exit if entered E or e
             if retrieved_input.action_type == ActionType.QUIT_GAME:
@@ -85,7 +87,7 @@ class GameController(BaseController):
         while game.status != GameStatus.InProgress:
             for view in views:
                 view.display_victory_page(
-                    err_msg, game.status, self._create_game_dto("")
+                    err_msg, self._create_game_dto("")
                 )
             final_input = self.wait_for_next_action(views)
 
