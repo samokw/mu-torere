@@ -169,8 +169,8 @@ class GamePageGUI(GUIPage):
 
     def check_for_action(self) -> Action | None:
         board_action = self.get_clicked_space_action()
-        button_action = self._get_clicked_button_action()
-        return board_action if board_action is not None else button_action
+        # button_action = self._get_clicked_button_action()
+        return board_action
     
     def get_clicked_space_action(self) -> Action | None:
         click_pos = self._get_click_pos()
@@ -181,6 +181,9 @@ class GamePageGUI(GUIPage):
                     # Game controller expects action_value to be the piece id of the selected piece
                     return Action(returned_action.action_type,
                                   self.game_status.curr_board[returned_action.action_value.value])
+            for button in self.buttons:
+                if button.check_click_bounds(click_pos):
+                    return button.on_click()
                 
     def get_xy_from_position(self, space: tuple[Position, int], centerx, centery):
         if space[0] == Position.TOP_RIGHT:

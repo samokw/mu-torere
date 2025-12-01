@@ -46,7 +46,7 @@ class GameController(BaseController):
             for view in views:
                 view.display_game_page(err_msg, self._create_game_dto(err_msg)) # using game's status attribute in view??
             retrieved_input = self.wait_for_next_action(views)
-            print(f"retrieved input: {retrieved_input}")
+            print(f"retrieved input: {retrieved_input.action_type} {retrieved_input.action_value}")
 
             # Exit if entered E or e
             if retrieved_input.action_type == ActionType.QUIT_GAME:
