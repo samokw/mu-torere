@@ -48,7 +48,8 @@ class PygameView(View):
         pass
 
     def display_victory_page(self, err_msg, game_status, game_data):
-        pass
+        self.current_gui = GamePageGUI(self.screen, game_data, game_status)
+        self.current_gui.display()
 
     def get_next_action(self) -> Action | None:
         return self.current_gui.check_for_action()

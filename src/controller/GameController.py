@@ -4,6 +4,7 @@ from dto.GameDTO import GameDTO
 from model.Game import Game
 from model.GameStatus import GameStatus
 from view.View import View
+from view.Action import Action, ActionType
 
 
 class GameController(BaseController):
@@ -46,12 +47,12 @@ class GameController(BaseController):
             retrieved_input = self.wait_for_next_action(views)
 
             # Exit if entered E or e
-            if retrieved_input.lower() == "e":
+            if retrieved_input.action_type == ActionType.QUIT_GAME:
                 return QuitController(game)
 
             # Ensure given value is an integer and a valid piece
             try:
-                piece_to_move = int(retrieved_input)
+                piece_to_move = int(retrieved_input.action_value)
                 piece_position = game.board.positions.index(piece_to_move)
             except:
                 err_msg = "Enter a piece ID or [E] to exit!"
@@ -78,6 +79,8 @@ class GameController(BaseController):
             game.switch_turn()
             err_msg = ""
 
+        #TODO: Add specific error messege if MOVE_PIECE action is received telling player that game is over??
+
         # Second loop to decide what to do after game is won
         while game.status != GameStatus.InProgress:
             for view in views:
@@ -86,13 +89,13 @@ class GameController(BaseController):
                 )
             final_input = self.wait_for_next_action(views)
 
-            if final_input.lower() == "s":
+            if final_input.action_type == ActionType.START_NEW_GAME:
                 game = Game()
                 game.start_game(game.coin_toss())
                 return GameController(game)
 
-            if final_input.lower() == "m":
+            if final_input.action_type == ActionType.GO_BACK:
                 return None
 
-            if final_input.lower() == "e":
+            if final_input.action_type == ActionType.QUIT_GAME:
                 return QuitController(game)

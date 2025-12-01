@@ -7,8 +7,10 @@ from view.gui.Text import Text
 from dto.GameDTO import GameDTO
 from view.Postition import Position
 from gui.BoardSpace import BoardSpace
+from model.GameStatus import GameStatus
 
 BOARD_PADDING = 40
+BUTTON_OFFSET = 10
 SCREEN_PADDING = 50
 FONT_SIZE = 30
 BOARDSPACE_OFFSET_VERT = 50
@@ -31,13 +33,28 @@ GAME_BUTTONS = [
     )
 ]
 
+GAME_OVER_BUTTONS = [
+    ButtonInfo(
+        "Start New Game",
+        pygame.Color("forestgreen"),
+        pygame.Color("white"),
+        Action(ActionType.START_NEW_GAME),
+    ),
+    ButtonInfo(
+        "Main Menu",
+        pygame.Color("forestgreen"),
+        pygame.Color("white"),
+        Action(ActionType.GO_BACK),
+    )
+]
+
 class GamePageGUI(GUIPage):
 
     screen: pygame.Surface
     buttons: list[Button]
     text: list[Text]
 
-    def __init__(self, screen: pygame.Surface, game_status: GameDTO | None):
+    def __init__(self, screen: pygame.Surface, game_status: GameDTO | None, winningPlayer : GameStatus | None = None):
         self.screen = screen
         self.game_status = game_status
 
@@ -53,6 +70,7 @@ class GamePageGUI(GUIPage):
         # )
         self.board_spaces = []
         self.text = []
+        self.winning_player = winningPlayer
 
     def display(self):
         # Create a background
@@ -60,13 +78,21 @@ class GamePageGUI(GUIPage):
         centerx = self.screen.get_rect().centerx
         centery = self.screen.get_rect().centery
 
-        # Display text
-        self.text.append(
+        if self.winning_player == GameStatus.InProgress
+            # Display text
+            self.text.append(
+                Text((centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
+                    FONT_SIZE,
+                    "Player " + self.game_status.curr_player_id + "'s Turn",
+                    pygame.Color("black"))
+            )
+        else:
+            self.text.append(
             Text((centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
                   FONT_SIZE,
-                  "Player " + self.game_status.curr_player_id + "'s Turn",
+                  "Player " + str(self.winning_player.value) + "has won!",
                   pygame.Color("black"))
-        )
+            )
 
         for text in self.text:
             text.draw(self.screen)
@@ -99,9 +125,24 @@ class GamePageGUI(GUIPage):
         for space in self.board_spaces:
             space.draw(PLAYER_COLORS[str(self.game_status.piece_owners[space.board_position.value])], self.screen)
 
+
+        next_button_pos = (
+            self.screen.get_rect().left + SCREEN_PADDING,
+            self.screen.get_rect().bottom - BUTTON_SIZE[1],
+        )
+
+        # display buttons for options when game is over
+        if self.winning_player != GameStatus.InProgress:
+            for but_info in GAME_OVER_BUTTONS:
+                self._add_button(Button(next_button_pos, BUTTON_SIZE[0], BUTTON_SIZE[1], but_info))
+                next_button_pos = (
+                    next_button_pos[0],
+                    next_button_pos[1] + BUTTON_SIZE[1] - BUTTON_OFFSET,
+                )
+
         # display the exit game button
         self._add_button(
-            Button(self.screen.get_rect().bottomleft, BUTTON_SIZE[0], BUTTON_SIZE[1], GAME_BUTTONS[0])
+            Button(next_button_pos, BUTTON_SIZE[0], BUTTON_SIZE[1], GAME_BUTTONS[0])
         )
 
         for button in self.buttons:
@@ -110,6 +151,7 @@ class GamePageGUI(GUIPage):
         # Put them on the background and the background on the screen
         pygame.display.flip()
 
+    
     def redraw_if_needed(self):
         for text in self.text:
             text.draw(self.screen)
@@ -132,4 +174,7 @@ class GamePageGUI(GUIPage):
         if click_pos:
             for space in self.board_spaces:
                 if space.check_click_bounds(click_pos):
-                    return space.on_click()
+                    returned_action = space.on_click()
+                    # Game controller expects action_value to be the piece id of the selected piece
+                    return Action(returned_action.action_type,
+                                   self.game_status.piece_owners[returned_action.action_value])
