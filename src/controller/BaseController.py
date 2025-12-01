@@ -19,6 +19,8 @@ class BaseController(ABC):
             for view in views:
                 view.redraw_if_needed()
                 retrieved_input = view.get_next_action()
+                if retrieved_input:
+                    break
             time.sleep(INPUT_POLL_DELAY_SECONDS)
 
         return retrieved_input

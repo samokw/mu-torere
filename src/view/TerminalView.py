@@ -48,7 +48,8 @@ class TerminalView(View):
 
     def get_next_action(self) -> Action | None:
         if self.current_page == self.main_menu:
-            return self._handle_main_menu_input()
+            val = self._handle_main_menu_input()
+            return val
         elif self.current_page == self.rules_page:
             return self._handle_rules_input()
         elif self.current_page == self.quit_page:
@@ -70,8 +71,9 @@ class TerminalView(View):
         return None
 
     def _handle_rules_input(self) -> Action | None:
-        input("Press Enter to go back...")
-        return Action(ActionType.GO_BACK)
+        if self.current_page.get_input():
+            return Action(ActionType.GO_BACK)
+        return None
 
     def _handle_quit_input(self) -> Action | None:
         user_input = self.quit_page.get_input().strip().upper()

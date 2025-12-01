@@ -34,7 +34,6 @@ class PygameView(View):
         """
         Displays the rules!
         """
-        print("Displaying rules!")
         self.current_gui = RulesPageGUI(self.screen)
         self.current_gui.display()
 

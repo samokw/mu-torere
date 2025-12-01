@@ -3,6 +3,9 @@ from dataclasses import dataclass
 import pygame
 
 from view.Action import Action
+from view.gui.Text import Text
+from view.gui.TextInfo import TextInfo
+from view.gui.Theme import BUTTON_FONT
 
 
 @dataclass
@@ -43,11 +46,12 @@ class Button:
             )
 
         pygame.draw.rect(screen, self.button_info.bg, button_rect, border_radius=10)
-        text_surface = pygame.font.Font(None, self.height).render(
-            self.button_info.text, True, self.button_info.fg
+        new_text = Text(
+            self.rect.center,
+            TextInfo(BUTTON_FONT, self.height, True, self.button_info.fg),
+            self.button_info.text,
         )
-        text_rect = text_surface.get_rect(center=self.rect.center)
-        screen.blit(text_surface, text_rect)
+        new_text.draw(screen)
 
     def on_click(self) -> Action | None:
         return self.button_info.action
