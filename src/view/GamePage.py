@@ -1,5 +1,6 @@
 from dto.GameDTO import GameDTO
 from view.BasePage import BasePage
+from view.non_blocking_input import non_blocking_input
 
 
 class GamePage(BasePage):
@@ -26,7 +27,7 @@ class GamePage(BasePage):
         print("[E] Exit")
 
     def get_input(self):
-        retrieved_input = input("Input: ")
+        retrieved_input = non_blocking_input()
         return retrieved_input
 
     def print_board_display(self, dto: GameDTO):

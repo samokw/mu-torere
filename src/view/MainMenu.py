@@ -1,4 +1,5 @@
 from view.BasePage import BasePage
+from view.non_blocking_input import non_blocking_input
 
 
 class MainMenu(BasePage):
@@ -16,5 +17,5 @@ class MainMenu(BasePage):
         print(MainMenu.main_menu_string)
 
     def get_input(self):
-        retrieved_input = input("Input: ")
+        retrieved_input = non_blocking_input()
         return retrieved_input

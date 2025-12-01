@@ -1,4 +1,5 @@
 from view.BasePage import BasePage
+from view.non_blocking_input import non_blocking_input
 
 
 class RulesPage(BasePage):
@@ -12,4 +13,4 @@ How to play - Select piece owned by you with a valid move available by entering 
         print(RulesPage.rules_string)
 
     def get_input(self):
-        return None
+        return non_blocking_input()

@@ -1,4 +1,4 @@
-from enum import Enum, StrEnum
+from enum import Enum
 import pygame
 from view.gui.TextInfo import TextInfo
 
