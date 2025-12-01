@@ -15,13 +15,13 @@ BUTTONS = [
         "Save and Quit",
         pygame.Color("forestgreen"),
         pygame.Color("white"),
-        Action(ActionType.SAVE_THEN_QUIT),
+        Action(ActionType.QUIT_GAME, action_value=True),  # Save before quit
     ),
     ButtonInfo(
         "Quit Without Saving",
         pygame.Color("darkred"),
         pygame.Color("white"),
-        Action(ActionType.QUIT_GAME),
+        Action(ActionType.QUIT_GAME, action_value=False),  # Don't save
     ),
 ]
 
