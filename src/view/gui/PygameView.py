@@ -6,6 +6,7 @@ from view.gui.Button import Button
 from view.gui.GUIPage import GUIPage
 from view.gui.MainMenuGUI import MainMenuGUI
 from view.gui.RulesPageGUI import RulesPageGUI
+from view.gui.GamePageGUI import GamePageGUI
 from view.View import View
 
 SCREEN_SIZE = (1280, 720)
@@ -40,7 +41,8 @@ class PygameView(View):
         pass
 
     def display_game_page(self, err_msg: str, winning_player: int, game_data: GameDTO):
-        pass
+        self.current_gui = GamePageGUI(self.screen, game_data)
+        self.current_gui.display()
 
     def display_save_status(self, status):
         pass

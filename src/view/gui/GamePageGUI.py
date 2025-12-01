@@ -10,6 +10,7 @@ from gui.BoardSpace import BoardSpace
 
 BOARD_PADDING = 40
 SCREEN_PADDING = 50
+FONT_SIZE = 30
 BOARDSPACE_OFFSET_VERT = 50
 BOARDSPACE_OFFSET_HOR = 50
 #board radius refers to the distance between the center of board and the board spaces
@@ -59,6 +60,18 @@ class GamePageGUI(GUIPage):
         centerx = self.screen.get_rect().centerx
         centery = self.screen.get_rect().centery
 
+        # Display text
+        self.text.append(
+            Text((centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
+                  FONT_SIZE,
+                  "Player " + self.game_status.curr_player_id + "'s Turn",
+                  pygame.Color("black"))
+        )
+
+        for text in self.text:
+            text.draw(self.screen)
+
+        # display board spaces and pieces
         for space in self.board_space_map:
             if space[0] == Position.TOP_RIGHT:
                 curr_pos = (centerx + 0.5 * BOARDSPACE_OFFSET_HOR, centery - BOARD_RADIUS)
@@ -86,7 +99,7 @@ class GamePageGUI(GUIPage):
         for space in self.board_spaces:
             space.draw(PLAYER_COLORS[str(self.game_status.piece_owners[space.board_position.value])], self.screen)
 
-        # add the exit game button
+        # display the exit game button
         self._add_button(
             Button(self.screen.get_rect().bottomleft, BUTTON_SIZE[0], BUTTON_SIZE[1], GAME_BUTTONS[0])
         )
@@ -98,6 +111,9 @@ class GamePageGUI(GUIPage):
         pygame.display.flip()
 
     def redraw_if_needed(self):
+        for text in self.text:
+            text.draw(self.screen)
+        
         for space in self.board_spaces:
                     space.draw(PLAYER_COLORS[str(self.game_status.piece_owners[space.board_position.value])], self.screen)
 
