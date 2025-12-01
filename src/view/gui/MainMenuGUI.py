@@ -4,32 +4,43 @@ from view.Action import Action, ActionType
 from view.gui.Button import Button, ButtonInfo
 from view.gui.GUIPage import GUIPage
 from view.gui.Text import Text
+from view.gui.TextInfo import TextInfo
+from view.gui.Theme import TextStyles, ThemeColours
 
-MAIN_MENU_TEXT = [("Mu-Torere", 48), ("A classic game of strategy", 30)]
+MAIN_MENU_TEXT = [
+    (
+        "Mu-Torere",
+        TextStyles.header_1(),
+    ),
+    (
+        "A classic game of strategy",
+        TextStyles.header_2(),
+    ),
+]
 TEXT_OFFSET = 10
 MAIN_MENU_BUTTONS = [
     ButtonInfo(
         "Start Game",
-        pygame.Color("forestgreen"),
-        pygame.Color("white"),
+        ThemeColours.POSITIVE_BUTTON_COLOUR,
+        ThemeColours.BUTTON_TEXT_COLOUR,
         Action(ActionType.START_NEW_GAME),
     ),
     ButtonInfo(
         "Load Game",
-        pygame.Color("forestgreen"),
-        pygame.Color("white"),
+        ThemeColours.POSITIVE_BUTTON_COLOUR,
+        ThemeColours.BUTTON_TEXT_COLOUR,
         Action(ActionType.LOAD_GAME),
     ),
     ButtonInfo(
         "Read Rules",
-        pygame.Color("forestgreen"),
-        pygame.Color("white"),
+        ThemeColours.POSITIVE_BUTTON_COLOUR,
+        ThemeColours.BUTTON_TEXT_COLOUR,
         Action(ActionType.READ_RULES),
     ),
     ButtonInfo(
         "Quit Game",
-        pygame.Color("forestgreen"),
-        pygame.Color("white"),
+        ThemeColours.QUIT_BUTTON_COLOUR,
+        ThemeColours.BUTTON_TEXT_COLOUR,
         Action(ActionType.QUIT_GAME),
     ),
 ]
@@ -63,15 +74,14 @@ class MainMenuGUI(GUIPage):
                 Text(
                     (
                         self.screen.get_rect().centerx,
-                        next_text_height + (text_item[1] / 2),
+                        next_text_height + (text_item[1].height / 2),
                     ),
                     text_item[1],
                     text_item[0],
-                    pygame.Color("black"),
                 )
             )
 
-            next_text_height = next_text_height + text_item[1] + TEXT_OFFSET
+            next_text_height = next_text_height + text_item[1].height + TEXT_OFFSET
 
         for text in self.text:
             text.draw(self.screen)

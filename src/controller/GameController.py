@@ -3,6 +3,7 @@ from controller.QuitController import QuitController
 from dto.GameDTO import GameDTO
 from model.Game import Game
 from model.GameStatus import GameStatus
+from view.Action import ActionType
 from view.View import View
 from view.Action import Action, ActionType
 
@@ -12,7 +13,7 @@ class GameController(BaseController):
     def __init__(self, game: Game):
         self.game = game
 
-    def _create_game_dto(self, err_msg: str) -> GameDTO:
+    def _create_game_dto(self, err_msg: str, winning_player: int = None) -> GameDTO:
         game = self.game
         current_player = game.players[game.turn]
 
@@ -28,7 +29,7 @@ class GameController(BaseController):
             error_msg=err_msg,
             curr_player_piece=[p.piece_id for p in current_player.pieces],
             piece_owners=piece_owners,
-            status=game.status
+            winning_player=winning_player,
         )
 
     def run(self, views: list[View]):
@@ -44,17 +45,21 @@ class GameController(BaseController):
 
             # Display page and get input
             for view in views:
-                view.display_game_page(err_msg, self._create_game_dto(err_msg)) # using game's status attribute in view??
-            retrieved_input = self.wait_for_next_action(views)
-            print(f"retrieved input: {retrieved_input.action_type} {retrieved_input.action_value}")
+                view.display_game_page(err_msg, self._create_game_dto(err_msg))
+            action = self.wait_for_next_action(views)
 
             # Exit if entered E or e
-            if retrieved_input.action_type == ActionType.QUIT_GAME:
+            if action.action_type == ActionType.QUIT_GAME:
                 return QuitController(game)
 
-            # Ensure given value is an integer and a valid piece
+            # Handle piece selection
+            if action.action_type != ActionType.SELECT_PIECE or action.action_value is None:
+                err_msg = "Enter a piece ID or [E] to exit!"
+                continue
+
+            # Ensure given value is a valid piece
             try:
-                piece_to_move = int(retrieved_input.action_value)
+                piece_to_move = action.action_value
                 piece_position = game.board.positions.index(piece_to_move)
             except:
                 err_msg = "Enter a piece ID or [E] to exit!"
@@ -85,19 +90,27 @@ class GameController(BaseController):
 
         # Second loop to decide what to do after game is won
         while game.status != GameStatus.InProgress:
+            # Determine winning player from game status
+            if game.status == GameStatus.WonByPlayer1:
+                winning_player = 1
+            elif game.status == GameStatus.WonByPlayer2:
+                winning_player = 2
+            else:
+                winning_player = 0
+
             for view in views:
                 view.display_victory_page(
-                    err_msg, self._create_game_dto("")
+                    err_msg, self._create_game_dto("", winning_player)
                 )
-            final_input = self.wait_for_next_action(views)
+            action = self.wait_for_next_action(views)
 
-            if final_input.action_type == ActionType.START_NEW_GAME:
+            if action.action_type == ActionType.START_NEW_GAME:
                 game = Game()
                 game.start_game(game.coin_toss())
                 return GameController(game)
 
-            if final_input.action_type == ActionType.GO_BACK:
+            if action.action_type == ActionType.GO_BACK:
                 return None
 
-            if final_input.action_type == ActionType.QUIT_GAME:
+            if action.action_type == ActionType.QUIT_GAME:
                 return QuitController(game)

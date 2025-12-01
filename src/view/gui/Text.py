@@ -1,4 +1,6 @@
 import pygame
+import pygame.freetype
+from view.gui.TextInfo import TextInfo
 
 
 class Text:
@@ -8,19 +10,22 @@ class Text:
     def __init__(
         self,
         pos: tuple[int, int],
-        height: int,
+        text_info: TextInfo,
         text: str,
-        colour: pygame.Color,
     ):
         self.pos = pos
-        self.height = height
+        self.text_info = text_info
         self.text = text
-        self.colour = colour
 
     def draw(self, screen: pygame.Surface):
 
-        text_surface = pygame.font.Font(None, self.height).render(
-            self.text, True, self.colour
+        text_surface, _ = pygame.freetype.SysFont(
+            self.text_info.name, self.text_info.height, self.text_info.bold
+        ).render(
+            self.text,
+            self.text_info.fg_colour,
+            self.text_info.bg_colour,
+            size=self.text_info.height,
         )
         text_rect = text_surface.get_rect()
         text_rect.center = self.pos

@@ -1,4 +1,5 @@
 from view.BasePage import BasePage
+from view.non_blocking_input import non_blocking_input
 
 
 class MainMenu(BasePage):
@@ -6,7 +7,8 @@ class MainMenu(BasePage):
         [S] Start Game
         [L] Load Game
         [I] Instructions
-        [E] Exit"""
+        [E] Exit
+    Input: """
 
     def display_page(self, page_info: str):
 
@@ -16,5 +18,5 @@ class MainMenu(BasePage):
         print(MainMenu.main_menu_string)
 
     def get_input(self):
-        retrieved_input = input("Input: ")
+        retrieved_input = non_blocking_input()
         return retrieved_input

@@ -7,6 +7,8 @@ from view.gui.GUIPage import GUIPage
 from view.gui.MainMenuGUI import MainMenuGUI
 from view.gui.RulesPageGUI import RulesPageGUI
 from view.gui.GamePageGUI import GamePageGUI
+from view.gui.QuitGUI import QuitGUI
+from view.gui.SaveConfirmationGUI import SaveConfirmationGUI
 from view.View import View
 from model.GameStatus import GameStatus
 
@@ -34,19 +36,20 @@ class PygameView(View):
         """
         Displays the rules!
         """
-        print("Displaying rules!")
         self.current_gui = RulesPageGUI(self.screen)
         self.current_gui.display()
 
     def display_quit_page(self):
-        pass
+        self.current_gui = QuitGUI(self.screen)
+        self.current_gui.display()
 
     def display_game_page(self, err_msg: str, game_data: GameDTO):
         self.current_gui = GamePageGUI(self.screen, game_data)
         self.current_gui.display()
 
     def display_save_status(self, status):
-        pass
+        self.current_gui = SaveConfirmationGUI(self.screen, status)
+        self.current_gui.display()
 
     def display_victory_page(self, err_msg, game_data):
         self.current_gui = GamePageGUI(self.screen, game_data)
