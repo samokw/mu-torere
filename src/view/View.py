@@ -1,7 +1,6 @@
 from abc import ABC, abstractmethod
 
 from dto.GameDTO import GameDTO
-from model.GameStatus import GameStatus
 from view.Action import Action
 
 
@@ -35,11 +34,10 @@ class View(ABC):
         pass
 
     @abstractmethod
-    def display_victory_page(
-        self, err_msg: str, game_status: GameStatus, game_data: GameDTO
-    ):
+    def display_victory_page(self, err_msg: str, game_data: GameDTO):
         """
-        Displays a victory page including the final game board
+        Displays a victory page including the final game board.
+        The winning player is available in game_data.winning_player
         """
         pass
 

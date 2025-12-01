@@ -8,6 +8,7 @@ class ActionType(Enum):
     LOAD_GAME = 2
     READ_RULES = 3
     SELECT_PIECE = 4
+    SAVE_GAME = 5
 
 
 class Action:
