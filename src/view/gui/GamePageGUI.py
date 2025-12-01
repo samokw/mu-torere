@@ -86,14 +86,14 @@ class GamePageGUI(GUIPage):
             self.text.append(
                 Text((centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
                     FONT_SIZE,
-                    "Player " + self.game_status.curr_player_id + "'s Turn",
+                    "Player " + str(int(self.game_status.curr_player_id) + 1) + "'s Turn",
                     pygame.Color("black"))
             )
         else:
             self.text.append(
             Text((centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
                   FONT_SIZE,
-                  "Player " + str(self.winning_player.value) + "has won!",
+                  "Player " + str(self.winning_player.value) + " has won!",
                   pygame.Color("black"))
             )
 
@@ -133,7 +133,7 @@ class GamePageGUI(GUIPage):
                 self._add_button(Button(next_button_pos, BUTTON_SIZE[0], BUTTON_SIZE[1], but_info))
                 next_button_pos = (
                     next_button_pos[0],
-                    next_button_pos[1] + BUTTON_SIZE[1] - BUTTON_OFFSET,
+                    next_button_pos[1] - BUTTON_SIZE[1] - BUTTON_OFFSET,
                 )
 
         # display the exit game button
