@@ -4,7 +4,6 @@ from controller.BaseController import BaseController
 from model.Game import Game
 from view.Action import ActionType
 from view.View import View
-from view.Action import ActionType
 
 
 class QuitController(BaseController):

@@ -8,7 +8,7 @@ def main():
 
     # Runs the supervisor, starting from a MainMenuController
     supervisor = Supervisor()
-    # views = [PygameView()]
+    #views = [PygameView()]
     views = [TerminalView()]
     supervisor.run_supervisor_loop(MainMenuController(), views)
 
