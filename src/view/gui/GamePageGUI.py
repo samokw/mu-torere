@@ -87,16 +87,14 @@ class GamePageGUI(GUIPage):
             # Display text
             self.text.append(
                 Text((centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
-                    FONT_SIZE,
-                    "Player " + str(int(self.game_status.curr_player_id) + 1) + "'s Turn",
-                    pygame.Color("black"))
+                    TextStyles.paragraph(),
+                    "Player " + str(int(self.game_status.curr_player_id) + 1) + "'s Turn")
             )
         else:
             self.text.append(
             Text((centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
-                  FONT_SIZE,
-                  "Player " + str(self.winning_player) + " has won!",
-                  pygame.Color("black"))
+                  TextStyles.paragraph(),
+                  "Player " + str(self.winning_player) + " has won!")
             )
 
         for text in self.text:
