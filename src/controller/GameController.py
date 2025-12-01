@@ -43,7 +43,7 @@ class GameController(BaseController):
 
             # Display page and get input
             for view in views:
-                view.display_game_page(err_msg, self._create_game_dto(err_msg))
+                view.display_game_page(err_msg, game.status, self._create_game_dto(err_msg)) # using game's status attribute in view??
             retrieved_input = self.wait_for_next_action(views)
 
             # Exit if entered E or e

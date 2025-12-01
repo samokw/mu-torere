@@ -8,6 +8,7 @@ from view.gui.MainMenuGUI import MainMenuGUI
 from view.gui.RulesPageGUI import RulesPageGUI
 from view.gui.GamePageGUI import GamePageGUI
 from view.View import View
+from model.GameStatus import GameStatus
 
 SCREEN_SIZE = (1280, 720)
 
@@ -40,8 +41,8 @@ class PygameView(View):
     def display_quit_page(self):
         pass
 
-    def display_game_page(self, err_msg: str, winning_player: int, game_data: GameDTO):
-        self.current_gui = GamePageGUI(self.screen, game_data)
+    def display_game_page(self, err_msg: str, winning_player: GameStatus, game_data: GameDTO):
+        self.current_gui = GamePageGUI(self.screen, game_data, winning_player)
         self.current_gui.display()
 
     def display_save_status(self, status):

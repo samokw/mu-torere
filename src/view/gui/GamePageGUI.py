@@ -6,7 +6,7 @@ from view.gui.GUIPage import GUIPage
 from view.gui.Text import Text
 from dto.GameDTO import GameDTO
 from view.Postition import Position
-from gui.BoardSpace import BoardSpace
+from view.gui.BoardSpace import BoardSpace
 from model.GameStatus import GameStatus
 
 BOARD_PADDING = 40
@@ -78,7 +78,7 @@ class GamePageGUI(GUIPage):
         centerx = self.screen.get_rect().centerx
         centery = self.screen.get_rect().centery
 
-        if self.winning_player == GameStatus.InProgress
+        if self.winning_player == GameStatus.InProgress or self.winning_player is None:
             # Display text
             self.text.append(
                 Text((centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
