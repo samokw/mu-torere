@@ -2,6 +2,7 @@ import sys
 
 from controller.BaseController import BaseController
 from model.Game import Game
+from view.Action import ActionType
 from view.View import View
 
 
@@ -12,14 +13,14 @@ class QuitController(BaseController):
 
     def run(self, views: list[View]):
 
-        retrieved_input = ""
-        while not (retrieved_input == "y" or retrieved_input == "n"):
+        action = None
+        while action is None or action.action_type != ActionType.QUIT_GAME:
             for view in views:
                 view.display_quit_page()
-            retrieved_input = self.wait_for_next_action(views)
-            retrieved_input = retrieved_input.lower()
+            action = self.wait_for_next_action(views)
 
-        if retrieved_input == "y":
+        # action_value is True if user wants to save, False otherwise
+        if action.action_value is True:
             save_status = self.game.save_game()
             for view in views:
                 view.display_save_status(save_status)
