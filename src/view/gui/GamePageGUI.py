@@ -1,0 +1,119 @@
+import pygame
+
+from view.Action import Action, ActionType
+from view.gui.Button import Button, ButtonInfo
+from view.gui.GUIPage import GUIPage
+from view.gui.Text import Text
+from dto.GameDTO import GameDTO
+from view.Postition import Position
+from gui.BoardSpace import BoardSpace
+
+BOARD_PADDING = 40
+SCREEN_PADDING = 50
+BOARDSPACE_OFFSET_VERT = 50
+BOARDSPACE_OFFSET_HOR = 50
+#board radius refers to the distance between the center of board and the board spaces
+BOARD_RADIUS = BOARDSPACE_OFFSET_HOR * 3 / 2
+SPACE_RADIUS = 50
+PLAYER_COLORS = {
+    "1": pygame.Color("red"),
+    "2": pygame.Color("blue")
+}
+BUTTON_SIZE = (100, 20)
+
+GAME_BUTTONS = [
+    ButtonInfo(
+        "Exit Game",
+        pygame.Color("forestgreen"),
+        pygame.Color("white"),
+        Action(ActionType.QUIT_GAME),
+    )
+]
+
+class GamePageGUI(GUIPage):
+
+    screen: pygame.Surface
+    buttons: list[Button]
+    text: list[Text]
+
+    def __init__(self, screen: pygame.Surface, game_status: GameDTO | None):
+        self.screen = screen
+        self.game_status = game_status
+
+        if game_status is None:
+            # values of Position enum correspond to the id of the piece that starts in that position
+            self.board_space_map = [[p, p.value] for p in Position]
+        else:
+            self.board_space_map = [[p, game_status.curr_board[p.value]] for p in Position]
+
+        
+        # self._add_button(
+        #     Button(self.screen.get_rect().bottomleft, BUTTON_SIZE[0], BUTTON_SIZE[1], MAIN_MENU_BUTTONS[0])
+        # )
+        self.board_spaces = []
+        self.text = []
+
+    def display(self):
+        # Create a background
+        self.screen.fill(pygame.Color("white"))
+        centerx = self.screen.get_rect().centerx
+        centery = self.screen.get_rect().centery
+
+        for space in self.board_space_map:
+            if space[0] == Position.TOP_RIGHT:
+                curr_pos = (centerx + 0.5 * BOARDSPACE_OFFSET_HOR, centery - BOARD_RADIUS)
+            elif space[0] == Position.RIGHT_TOP:
+                curr_pos = (centerx + BOARD_RADIUS, centery - 0.5 * BOARDSPACE_OFFSET_VERT)
+            elif space[0] == Position.RIGHT_BOTTOM:
+                curr_pos = (centerx + BOARD_RADIUS, centery + 0.5 * BOARDSPACE_OFFSET_VERT)
+            elif space[0] == Position.BOTTOM_RIGHT:
+                curr_pos = (centerx + 0.5 * BOARDSPACE_OFFSET_HOR, centery + BOARD_RADIUS)
+            elif space[0] == Position.BOTTOM_LEFT:
+                curr_pos = (centerx - 0.5 * BOARDSPACE_OFFSET_HOR, centery + BOARD_RADIUS)
+            elif space[0] == Position.LEFT_BOTTOM:
+                curr_pos = (centerx - BOARD_RADIUS, centery + 0.5 * BOARDSPACE_OFFSET_VERT)
+            elif space[0] == Position.LEFT_TOP:
+                curr_pos = (centerx - BOARD_RADIUS, centery - 0.5 * BOARDSPACE_OFFSET_VERT)
+            elif space[0] == Position.TOP_LEFT:
+                curr_pos = (centerx - 0.5 * BOARDSPACE_OFFSET_HOR, centery - BOARD_RADIUS)
+            
+            self.board_spaces.append(BoardSpace(curr_pos,
+                                                space[0],
+                                                SPACE_RADIUS,
+                                                PLAYER_COLORS[str(self.game_status.piece_owners[space[1]])]
+                                        )
+                                    )
+        for space in self.board_spaces:
+            space.draw(PLAYER_COLORS[str(self.game_status.piece_owners[space.board_position.value])], self.screen)
+
+        # add the exit game button
+        self._add_button(
+            Button(self.screen.get_rect().bottomleft, BUTTON_SIZE[0], BUTTON_SIZE[1], GAME_BUTTONS[0])
+        )
+
+        for button in self.buttons:
+            button.draw(self.screen)
+
+        # Put them on the background and the background on the screen
+        pygame.display.flip()
+
+    def redraw_if_needed(self):
+        for space in self.board_spaces:
+                    space.draw(PLAYER_COLORS[str(self.game_status.piece_owners[space.board_position.value])], self.screen)
+
+        for button in self.buttons:
+            button.draw(self.screen)
+
+        pygame.display.flip()
+
+    def check_for_action(self) -> Action | None:
+        board_action = self.get_clicked_space_action()
+        button_action = self._get_clicked_button_action()
+        return board_action if board_action is not None else button_action
+    
+    def get_clicked_space_action(self) -> Action | None:
+        click_pos = self._get_click_pos()
+        if click_pos:
+            for space in self.board_spaces:
+                if space.check_click_bounds(click_pos):
+                    return space.on_click()
