@@ -179,6 +179,19 @@ class GamePageGUI(GUIPage):
     def redraw_if_needed(self):
         for text in self.text:
             text.draw(self.screen)
+        
+        for i in range(BoardPosition.TopLeft.value, BoardPosition.TopRight.value + 1):
+            next_space = i + 1 if i < BoardPosition.TopRight.value else BoardPosition.TopLeft.value
+            pygame.draw.line(self.screen,
+                            pygame.Color("black"),
+                            self.board_spaces[i].pos
+                            ,self.board_spaces[next_space].pos,
+                            width=2)
+            pygame.draw.line(self.screen,
+                            pygame.Color("black"),
+                            self.board_spaces[i].pos,
+                            self.board_spaces[BoardPosition.Middle.value].pos,
+                            width=2)
 
         for space in self.board_spaces:
             curr_space_piece = self.game_status.curr_board[space.board_position.value]
@@ -199,18 +212,7 @@ class GamePageGUI(GUIPage):
         for button in self.buttons:
             button.draw(self.screen)
 
-        for i in range(BoardPosition.TopLeft.value, BoardPosition.TopRight.value + 1):
-            next_space = i + 1 if i < BoardPosition.TopRight.value else BoardPosition.TopLeft.value
-            pygame.draw.line(self.screen,
-                            pygame.Color("black"),
-                            self.board_spaces[i].pos
-                            ,self.board_spaces[next_space].pos,
-                            width=2)
-            pygame.draw.line(self.screen,
-                            pygame.Color("black"),
-                            self.board_spaces[i].pos,
-                            self.board_spaces[BoardPosition.Middle.value].pos,
-                            width=2)
+        
 
         pygame.display.flip()
 
