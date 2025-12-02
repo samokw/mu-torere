@@ -58,7 +58,7 @@ class GamePageGUI(GUIPage):
         self.game_status = game_status
 
         if game_status is None:
-            # values of BoardPosition enum correspond to the id of the piece that starts in that position
+            # values of BoardPosition enum correspond to the id of the piece that starts in that position <- Not true anymore?
             self.board_space_map = [[p, p.value] for p in BoardPosition]
         else:
             self.board_space_map = [
@@ -117,7 +117,7 @@ class GamePageGUI(GUIPage):
             if curr_space_piece == 0:
                 space.draw(None, self.screen)
             else:
-                print(f"*****************space space is {space.board_position} {space.board_position.value} piece is {curr_space_piece}")
+                print(f"*****************space space is {space.board_position} {space.board_position.value} piece is {curr_space_piece} owner is {self.game_status.piece_owners[curr_space_piece]}")
                 space.draw(
                     PLAYER_COLORS[
                         str(
