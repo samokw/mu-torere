@@ -20,7 +20,7 @@ BOARDSPACE_OFFSET_HOR = SPACE_RADIUS * 4
 BOARD_RADIUS = BOARDSPACE_OFFSET_HOR * 3 / 2
 PLAYER_COLORS = {"1": (pygame.Color("green"), "green"), "2": (pygame.Color("blue"), "blue"), "0": None}
 EMPTY_COLOR = pygame.Color("gray")
-BUTTON_SIZE = (125, 25)
+BUTTON_SIZE = (135, 25)
 
 GAME_BUTTONS = [
     ButtonInfo(
