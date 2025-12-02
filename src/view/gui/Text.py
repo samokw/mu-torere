@@ -19,8 +19,8 @@ class Text:
 
     def draw(self, screen: pygame.Surface):
 
-        text_surface, _ = pygame.freetype.SysFont(
-            self.text_info.name, self.text_info.height, self.text_info.bold
+        text_surface, _ = pygame.freetype.Font(
+            self.text_info.name, self.text_info.height
         ).render(
             self.text,
             self.text_info.fg_colour,

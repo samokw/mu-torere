@@ -17,7 +17,7 @@ class BasicMenuPageGUI(GUIPage):
     button_config = []
     text_config = []
     button_from_text_offset = 40
-    button_size = (200, 40)
+    button_size = (350, 40)
     button_offset = 20
 
     def __init__(self, screen: pygame.Surface):

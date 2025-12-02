@@ -24,6 +24,7 @@ class QuitController(BaseController):
             save_status = self.game.save_game()
             for view in views:
                 view.display_save_status(save_status)
-                self.wait_for_next_action(views)
+
+            self.wait_for_next_action(views)
 
         sys.exit(1)

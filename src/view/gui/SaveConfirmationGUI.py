@@ -2,37 +2,21 @@ import pygame
 
 from view.Action import Action, ActionType
 from view.gui.Button import Button, ButtonInfo
-from view.gui.GUIPage import GUIPage
-from view.gui.Text import Text
-
-SUCCESS_TEXT = [
-    ("", 30),
-    ("Game successfully saved!", 48),
-]
-FAIL_TEXT = [
-    ("", 30),
-    ("Save failed :(", 48),
-]
-TEXT_OFFSET = 10
-BUTTONS = [
-    ButtonInfo(
-        "Continue",
-        pygame.Color("darkred"),
-        pygame.Color("white"),
-        Action(ActionType.QUIT_GAME),
-    ),
-]
-
-BUTTON_FROM_TITLE_OFFSET = 40
-BUTTON_SIZE = (200, 40)
-BUTTON_OFFSET = 20
+from view.gui.BasicMenuPageGUI import BasicMenuPageGUI
+from view.gui.Theme import ThemeColours, TextStyles
 
 
-class SaveConfirmationGUI(GUIPage):
+class SaveConfirmationGUI(BasicMenuPageGUI):
 
-    screen: pygame.Surface
-    buttons: list[Button]
-    text: list[Text]
+    text_config = []
+    button_config = [
+        ButtonInfo(
+            "Continue",
+            ThemeColours.QUIT_BUTTON_COLOUR,
+            ThemeColours.BUTTON_TEXT_COLOUR,
+            Action(ActionType.QUIT_GAME),
+        ),
+    ]
 
     def __init__(self, screen: pygame.Surface, successful_save: bool):
         self.screen = screen
@@ -40,59 +24,14 @@ class SaveConfirmationGUI(GUIPage):
         self.text = []
         self.successful_save = successful_save
 
-    def display(self):
-        # Create a background
-        self.screen.fill(pygame.Color("white"))
-
-        # Create and write some text!
-        next_text_height = self.screen.get_rect().top
-
-        text_to_use = SUCCESS_TEXT if self.successful_save else FAIL_TEXT
-        for text_item in text_to_use:
-
-            self.text.append(
-                Text(
-                    (
-                        self.screen.get_rect().centerx,
-                        next_text_height + (text_item[1] / 2),
-                    ),
-                    text_item[1],
-                    text_item[0],
-                    pygame.Color("black"),
-                )
-            )
-
-            next_text_height = next_text_height + text_item[1] + TEXT_OFFSET
-
-        # Create main menu buttons
-        next_button_pos = (
-            self.screen.get_rect().centerx,
-            next_text_height + BUTTON_FROM_TITLE_OFFSET,
+        self.text_config = (
+            [
+                ("", TextStyles.header_2()),
+                ("Game successfully saved!", TextStyles.header_2()),
+            ]
+            if successful_save
+            else [
+                ("", TextStyles.header_2()),
+                ("Save failed :(", TextStyles.header_2()),
+            ]
         )
-        for button_info in BUTTONS:
-            self._add_button(
-                Button(next_button_pos, BUTTON_SIZE[0], BUTTON_SIZE[1], button_info)
-            )
-
-            next_button_pos = (
-                next_button_pos[0],
-                next_button_pos[1] + BUTTON_SIZE[1] + BUTTON_OFFSET,
-            )
-
-        self.redraw_if_needed()
-
-        # Put them on the background and the background on the screen
-        pygame.display.flip()
-
-    def redraw_if_needed(self):
-        for text in self.text:
-            text.draw(self.screen)
-
-        for button in self.buttons:
-            button.draw(self.screen)
-
-        pygame.display.flip()
-
-    def check_for_action(self) -> Action | None:
-        button_action = self._get_clicked_button_action()
-        return button_action

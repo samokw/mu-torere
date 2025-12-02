@@ -15,7 +15,7 @@ class QuitGUI(BasicMenuPageGUI):
     button_config = [
         ButtonInfo(
             "Save and Quit",
-            ThemeColours.POSITIVE_BUTTON_COLOUR,
+            ThemeColours.QUIT_BUTTON_COLOUR,
             ThemeColours.BUTTON_TEXT_COLOUR,
             Action(ActionType.QUIT_GAME, action_value=True),  # Save before quit
         ),

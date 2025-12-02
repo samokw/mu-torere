@@ -7,6 +7,10 @@ from view.gui.Text import Text
 from view.gui.TextInfo import TextInfo
 from view.gui.Theme import BUTTON_FONT
 
+OUTLINE_WIDTH = 10
+TEXT_HEIGHT_DECREASE = 10
+BUTTON_BORDER_RADIUS = 10
+
 
 @dataclass
 class ButtonInfo:
@@ -38,17 +42,27 @@ class Button:
         button_rect = self.rect
         if self.rect.collidepoint(pygame.mouse.get_pos()):
             button_rect = self.rect.copy()
-            button_rect.height -= 10
-            button_rect.width -= 10
+            button_rect.height -= OUTLINE_WIDTH
+            button_rect.width -= OUTLINE_WIDTH
             button_rect.center = self.rect.center
             pygame.draw.rect(
-                screen, pygame.Color(0, 221, 255), self.rect, border_radius=10
+                screen,
+                pygame.Color(0, 221, 255),
+                self.rect,
+                border_radius=BUTTON_BORDER_RADIUS,
             )
 
-        pygame.draw.rect(screen, self.button_info.bg, button_rect, border_radius=10)
+        pygame.draw.rect(
+            screen, self.button_info.bg, button_rect, border_radius=BUTTON_BORDER_RADIUS
+        )
         new_text = Text(
             self.rect.center,
-            TextInfo(BUTTON_FONT, self.height, True, self.button_info.fg),
+            TextInfo(
+                BUTTON_FONT,
+                self.height - TEXT_HEIGHT_DECREASE,
+                True,
+                self.button_info.fg,
+            ),
             self.button_info.text,
         )
         new_text.draw(screen)
