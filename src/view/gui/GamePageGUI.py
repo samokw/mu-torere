@@ -92,6 +92,7 @@ class GamePageGUI(GUIPage):
                 )
             )
         else:
+            print(f"winning_player is {self.winning_player}")
             self.text.append(
                 Text(
                     (centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
