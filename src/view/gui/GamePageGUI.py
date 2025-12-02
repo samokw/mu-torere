@@ -75,12 +75,15 @@ class GamePageGUI(GUIPage):
 
     def display(self):
         # Create a background
+
         self.screen.fill(pygame.Color("white"))
         centerx = self.screen.get_rect().centerx
         centery = self.screen.get_rect().centery
 
+        
+        # Display text
+
         if self.winning_player == 0 or self.winning_player is None:
-            # Display text
             self.text.append(
                 Text(
                     (centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
@@ -104,8 +107,10 @@ class GamePageGUI(GUIPage):
 
         for text in self.text:
             text.draw(self.screen)
+        
 
         # display board spaces and pieces
+
         for space in self.board_space_map:
             curr_pos = self.get_xy_from_position(space, centerx, centery)
 
@@ -132,7 +137,23 @@ class GamePageGUI(GUIPage):
             self.screen.get_rect().bottom - BUTTON_SIZE[1] - SCREEN_PADDING,
         )
 
+
+        # display lines connecting board spaces
+
+        for i in range(BoardPosition.TopLeft.value, BoardPosition.TopRight.value + 1):
+            next_space = i + 1 if i < BoardPosition.TopRight.value else BoardPosition.TopLeft
+            pygame.draw.line(self.screen,
+                            pygame.Color("black"),
+                            self.board_spaces[i].pos
+                            ,self.board_spaces[next_space].pos,
+                            width=2)
+            pygame.draw.line(self.screen,
+                            pygame.Color("black"),
+                            self.board_spaces[i].pos,
+                            self.board_spaces[BoardPosition.Middle.value].pos)
+
         # display buttons for options when game is over
+
         if self.winning_player == 1 or self.winning_player == 2:
             for but_info in GAME_OVER_BUTTONS:
                 self._add_button(
