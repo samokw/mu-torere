@@ -11,9 +11,9 @@ class TextSize(Enum):
 
 
 # Might need to change this to fit different OSes
-DEFAULT_FONT = "Gabriola"
-TITLE_FONT = "Segoe Script"
-BUTTON_FONT = "Gabriola"
+DEFAULT_FONT = "Ubuntu"
+TITLE_FONT = "Ubuntu"
+BUTTON_FONT = "Ubuntu"
 
 
 class ThemeColours:
