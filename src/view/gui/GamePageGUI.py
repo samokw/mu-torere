@@ -11,16 +11,16 @@ from view.gui.Theme import TextStyles, ThemeColours
 
 BOARD_PADDING = 40
 BUTTON_OFFSET = 10
-SCREEN_PADDING = 50
+SCREEN_PADDING = (50, 20, 20, 20)
 FONT_SIZE = TextStyles.paragraph().height
-BOARDSPACE_OFFSET_VERT = 50
-BOARDSPACE_OFFSET_HOR = 50
+SPACE_RADIUS = 30
+BOARDSPACE_OFFSET_VERT = SPACE_RADIUS * 4
+BOARDSPACE_OFFSET_HOR = SPACE_RADIUS * 4
 # board radius refers to the distance between the center of board and the board spaces
 BOARD_RADIUS = BOARDSPACE_OFFSET_HOR * 3 / 2
-SPACE_RADIUS = 7
-PLAYER_COLORS = {"1": pygame.Color("red"), "2": pygame.Color("blue"), "0": None}
+PLAYER_COLORS = {"1": (pygame.Color("green"), "green"), "2": (pygame.Color("blue"), "blue"), "0": None}
 EMPTY_COLOR = pygame.Color("gray")
-BUTTON_SIZE = (100, 20)
+BUTTON_SIZE = (135, 25)
 
 GAME_BUTTONS = [
     ButtonInfo(
@@ -58,7 +58,7 @@ class GamePageGUI(GUIPage):
         self.game_status = game_status
 
         if game_status is None:
-            # values of BoardPosition enum correspond to the id of the piece that starts in that position
+            # values of BoardPosition enum correspond to the id of the piece that starts in that position <- Not true anymore?
             self.board_space_map = [[p, p.value] for p in BoardPosition]
         else:
             self.board_space_map = [
@@ -75,34 +75,42 @@ class GamePageGUI(GUIPage):
 
     def display(self):
         # Create a background
+
         self.screen.fill(pygame.Color("white"))
         centerx = self.screen.get_rect().centerx
         centery = self.screen.get_rect().centery
 
+        
+        # Display text
+
         if self.winning_player == 0 or self.winning_player is None:
-            # Display text
             self.text.append(
                 Text(
-                    (centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
+                    (centerx, self.screen.get_rect().top + (FONT_SIZE / 2) + SCREEN_PADDING[0]),
                     TextStyles.paragraph(),
                     "Player "
                     + str(int(self.game_status.curr_player_id) + 1)
-                    + "'s Turn",
+                    + "'s Turn (" + PLAYER_COLORS[str(int(self.game_status.curr_player_id) + 1)][1]
+                    + " pieces)"
                 )
             )
         else:
             self.text.append(
                 Text(
-                    (centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
+                    (centerx, self.screen.get_rect().top + (FONT_SIZE / 2) + SCREEN_PADDING[0]),
                     TextStyles.paragraph(),
-                    "Player " + str(self.winning_player) + " has won!",
+                    "Player " + str(self.winning_player) + " (" + 
+                    PLAYER_COLORS[str(self.winning_player)][1]
+                    + ") has won!",
                 )
             )
 
         for text in self.text:
             text.draw(self.screen)
+        
 
         # display board spaces and pieces
+
         for space in self.board_space_map:
             curr_pos = self.get_xy_from_position(space, centerx, centery)
 
@@ -114,24 +122,40 @@ class GamePageGUI(GUIPage):
             if curr_space_piece == 0:
                 space.draw(None, self.screen)
             else:
+                print(f"*****************space space is {space.board_position} {space.board_position.value} piece is {curr_space_piece} owner is {self.game_status.piece_owners[curr_space_piece]}")
                 space.draw(
                     PLAYER_COLORS[
                         str(
-                            self.game_status.piece_owners[
-                                self.game_status.curr_board[space.board_position.value]
-                            ]
+                            self.game_status.piece_owners[curr_space_piece] + 1
                         )
-                    ],
+                    ][0],
                     self.screen,
                 )
 
-        next_button_pos = (
-            self.screen.get_rect().left + SCREEN_PADDING,
-            self.screen.get_rect().bottom - BUTTON_SIZE[1],
-        )
+
+        # display lines connecting board spaces
+
+        for i in range(BoardPosition.TopLeft.value, BoardPosition.TopRight.value + 1):
+            next_space = i + 1 if i < BoardPosition.TopRight.value else BoardPosition.TopLeft.value
+            pygame.draw.line(self.screen,
+                            pygame.Color("black"),
+                            self.board_spaces[i].pos
+                            ,self.board_spaces[next_space].pos,
+                            width=2)
+            pygame.draw.line(self.screen,
+                            pygame.Color("black"),
+                            self.board_spaces[i].pos,
+                            self.board_spaces[BoardPosition.Middle.value].pos,
+                            width=2)
 
         # display buttons for options when game is over
-        if self.winning_player != 0:
+        
+        next_button_pos = (
+            self.screen.get_rect().centerx,
+            self.screen.get_rect().bottom - BUTTON_SIZE[1] - SCREEN_PADDING[3],
+        )
+
+        if self.winning_player == 1 or self.winning_player == 2:
             for but_info in GAME_OVER_BUTTONS:
                 self._add_button(
                     Button(next_button_pos, BUTTON_SIZE[0], BUTTON_SIZE[1], but_info)
@@ -155,6 +179,19 @@ class GamePageGUI(GUIPage):
     def redraw_if_needed(self):
         for text in self.text:
             text.draw(self.screen)
+        
+        for i in range(BoardPosition.TopLeft.value, BoardPosition.TopRight.value + 1):
+            next_space = i + 1 if i < BoardPosition.TopRight.value else BoardPosition.TopLeft.value
+            pygame.draw.line(self.screen,
+                            pygame.Color("black"),
+                            self.board_spaces[i].pos
+                            ,self.board_spaces[next_space].pos,
+                            width=2)
+            pygame.draw.line(self.screen,
+                            pygame.Color("black"),
+                            self.board_spaces[i].pos,
+                            self.board_spaces[BoardPosition.Middle.value].pos,
+                            width=2)
 
         for space in self.board_spaces:
             curr_space_piece = self.game_status.curr_board[space.board_position.value]
@@ -169,11 +206,13 @@ class GamePageGUI(GUIPage):
                             ]
                             + 1
                         )
-                    ],
+                    ][0],
                     self.screen,
                 )
         for button in self.buttons:
             button.draw(self.screen)
+
+        
 
         pygame.display.flip()
 
