@@ -11,9 +11,9 @@ from view.gui.Theme import TextStyles, ThemeColours
 
 BOARD_PADDING = 40
 BUTTON_OFFSET = 10
-SCREEN_PADDING = 50
+SCREEN_PADDING = 70
 FONT_SIZE = TextStyles.paragraph().height
-SPACE_RADIUS = 15
+SPACE_RADIUS = 30
 BOARDSPACE_OFFSET_VERT = SPACE_RADIUS * 4
 BOARDSPACE_OFFSET_HOR = SPACE_RADIUS * 4
 # board radius refers to the distance between the center of board and the board spaces
@@ -133,7 +133,7 @@ class GamePageGUI(GUIPage):
                 )
 
         next_button_pos = (
-            self.screen.get_rect().left + SCREEN_PADDING,
+            self.screen.get_rect().centerx,
             self.screen.get_rect().bottom - BUTTON_SIZE[1] - SCREEN_PADDING,
         )
 
@@ -150,7 +150,8 @@ class GamePageGUI(GUIPage):
             pygame.draw.line(self.screen,
                             pygame.Color("black"),
                             self.board_spaces[i].pos,
-                            self.board_spaces[BoardPosition.Middle.value].pos)
+                            self.board_spaces[BoardPosition.Middle.value].pos,
+                            width=2)
 
         # display buttons for options when game is over
 
