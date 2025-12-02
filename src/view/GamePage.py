@@ -29,8 +29,7 @@ class GamePage(BasePage):
         print("Input: ", end="")
 
     def get_input(self):
-        retrieved_input = non_blocking_input()
-        return retrieved_input
+        return non_blocking_input()
 
     def print_board_display(self, dto: GameDTO):
         board_positions = dto.curr_board

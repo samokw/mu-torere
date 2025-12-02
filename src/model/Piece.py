@@ -19,5 +19,5 @@ class Piece:
         return self.__player_id
 
     @player_id.setter
-    def player_id(self, id):
-        self.__player_id = id
+    def player_id(self, _id):
+        self.__player_id = _id

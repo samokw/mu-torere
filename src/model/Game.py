@@ -1,4 +1,5 @@
 import random
+from pathlib import Path
 
 from model.Board import Board
 from model.GameStatus import GameStatus
@@ -36,7 +37,7 @@ class Game:
     def save_game(self):
 
         try:
-            opened_file = open(SAVE_FILE_NAME, "w")
+            opened_file = Path.open(Path(SAVE_FILE_NAME), "w")
         except IOError:
             return False
 
@@ -98,7 +99,7 @@ class Game:
 
     def load_game(self) -> "Game":
         try:
-            opened_file = open(SAVE_FILE_NAME, "r")
+            opened_file = Path.open(Path(SAVE_FILE_NAME), "r")
         except IOError:
             return None
 

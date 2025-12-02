@@ -1,11 +1,7 @@
-import pygame
-
 from view.Action import Action, ActionType
-from view.gui.Button import Button, ButtonInfo
-from view.gui.GUIPage import GUIPage
-from view.gui.Text import Text
-from view.gui.Theme import TextStyles, ThemeColours
 from view.gui.BasicMenuPageGUI import BasicMenuPageGUI
+from view.gui.Button import ButtonInfo
+from view.gui.Theme import TextStyles, ThemeColours
 
 
 class RulesPageGUI(BasicMenuPageGUI):

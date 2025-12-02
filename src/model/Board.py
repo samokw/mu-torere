@@ -76,12 +76,9 @@ class Board:
         if self.__check_adjacent_empty(positions, user_input):
             return True
 
-        if self.__check_middle_spot(positions) and self.__check_adjacent_enemy(
+        return self.__check_middle_spot(positions) and self.__check_adjacent_enemy(
             positions, turn, user_input
-        ):
-            return True
-
-        return False
+        )
 
     def make_move(self, positions, turn, user_input):
         if self.is_legal(positions, user_input, turn):

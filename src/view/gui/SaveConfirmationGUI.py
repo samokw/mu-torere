@@ -1,9 +1,9 @@
 import pygame
 
 from view.Action import Action, ActionType
-from view.gui.Button import Button, ButtonInfo
 from view.gui.BasicMenuPageGUI import BasicMenuPageGUI
-from view.gui.Theme import ThemeColours, TextStyles
+from view.gui.Button import ButtonInfo
+from view.gui.Theme import TextStyles, ThemeColours
 
 
 class SaveConfirmationGUI(BasicMenuPageGUI):

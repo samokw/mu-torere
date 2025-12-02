@@ -1,8 +1,7 @@
-from view.View import View
-from view.Action import Action, ActionType
-from dto.GameDTO import GameDTO
-from model.GameStatus import GameStatus
 import pygame
+
+from dto.GameDTO import GameDTO
+from view.View import View
 
 SCREEN_SIZE = (1280, 720)
 

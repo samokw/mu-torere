@@ -1,10 +1,6 @@
-import pygame
-
 from view.Action import Action, ActionType
-from view.gui.Button import Button, ButtonInfo
 from view.gui.BasicMenuPageGUI import BasicMenuPageGUI
-from view.gui.Text import Text
-from view.gui.TextInfo import TextInfo
+from view.gui.Button import ButtonInfo
 from view.gui.Theme import TextStyles, ThemeColours
 
 

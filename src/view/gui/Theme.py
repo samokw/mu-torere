@@ -1,7 +1,9 @@
 from enum import Enum
-import pygame
-from view.gui.TextInfo import TextInfo
 from pathlib import Path
+
+import pygame
+
+from view.gui.TextInfo import TextInfo
 
 
 class TextSize(Enum):

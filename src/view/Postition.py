@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class Position(Enum):
     CENTER = 0
     TOP_RIGHT = 1

@@ -1,5 +1,6 @@
 import pygame
 import pygame.freetype
+
 from view.gui.TextInfo import TextInfo
 
 

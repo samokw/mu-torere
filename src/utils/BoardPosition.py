@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class BoardPosition(Enum):
     Middle = 0
     TopLeft = 1

@@ -3,14 +3,13 @@ import pygame
 from dto.GameDTO import GameDTO
 from view.Action import Action
 from view.gui.Button import Button
+from view.gui.GamePageGUI import GamePageGUI
 from view.gui.GUIPage import GUIPage
 from view.gui.MainMenuGUI import MainMenuGUI
-from view.gui.RulesPageGUI import RulesPageGUI
-from view.gui.GamePageGUI import GamePageGUI
 from view.gui.QuitGUI import QuitGUI
+from view.gui.RulesPageGUI import RulesPageGUI
 from view.gui.SaveConfirmationGUI import SaveConfirmationGUI
 from view.View import View
-from model.GameStatus import GameStatus
 
 SCREEN_SIZE = (1280, 720)
 

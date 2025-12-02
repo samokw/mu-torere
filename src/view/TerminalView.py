@@ -48,13 +48,12 @@ class TerminalView(View):
 
     def get_next_action(self) -> Action | None:
         if self.current_page == self.main_menu:
-            val = self._handle_main_menu_input()
-            return val
-        elif self.current_page == self.rules_page:
+            return self._handle_main_menu_input()
+        if self.current_page == self.rules_page:
             return self._handle_rules_input()
-        elif self.current_page == self.quit_page:
+        if self.current_page == self.quit_page:
             return self._handle_quit_input()
-        elif self.current_page == self.game_page:
+        if self.current_page == self.game_page:
             return self._handle_game_input()
         return None
 
@@ -62,11 +61,11 @@ class TerminalView(View):
         user_input = self.main_menu.get_input().strip().upper()
         if user_input == "S":
             return Action(ActionType.START_NEW_GAME)
-        elif user_input == "L":
+        if user_input == "L":
             return Action(ActionType.LOAD_GAME)
-        elif user_input == "I":
+        if user_input == "I":
             return Action(ActionType.READ_RULES)
-        elif user_input == "E":
+        if user_input == "E":
             return Action(ActionType.QUIT_GAME)
         return None
 
@@ -79,7 +78,7 @@ class TerminalView(View):
         user_input = self.quit_page.get_input().strip().upper()
         if user_input == "Y":
             return Action(ActionType.QUIT_GAME, action_value=True)  # Save before quit
-        elif user_input == "N":
+        if user_input == "N":
             return Action(ActionType.QUIT_GAME, action_value=False)  # Don't save
         return None
 
@@ -87,9 +86,9 @@ class TerminalView(View):
         user_input = self.game_page.get_input().strip().upper()
         if user_input == "E":
             return Action(ActionType.QUIT_GAME)
-        elif user_input == "S":
+        if user_input == "S":
             return Action(ActionType.START_NEW_GAME)
-        elif user_input == "M":
+        if user_input == "M":
             return Action(ActionType.GO_BACK)
         # Try to parse as piece selection (number)
         try:

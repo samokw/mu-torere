@@ -1,10 +1,9 @@
 import pygame
 
-from view.Action import Action, ActionType
-from view.gui.Button import Button, ButtonInfo
+from view.Action import Action
+from view.gui.Button import Button
 from view.gui.GUIPage import GUIPage
 from view.gui.Text import Text
-from view.gui.Theme import TextStyles, ThemeColours
 
 
 class BasicMenuPageGUI(GUIPage):
@@ -82,5 +81,4 @@ class BasicMenuPageGUI(GUIPage):
         pygame.display.flip()
 
     def check_for_action(self) -> Action | None:
-        button_action = self._get_clicked_button_action()
-        return button_action
+        return self._get_clicked_button_action()

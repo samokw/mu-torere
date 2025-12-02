@@ -5,7 +5,6 @@ from model.Game import Game
 from model.GameStatus import GameStatus
 from view.Action import ActionType
 from view.View import View
-from view.Action import Action, ActionType
 
 
 class GameController(BaseController):
@@ -53,7 +52,10 @@ class GameController(BaseController):
                 return QuitController(game)
 
             # Handle piece selection
-            if action.action_type != ActionType.SELECT_PIECE or action.action_value is None:
+            if (
+                action.action_type != ActionType.SELECT_PIECE
+                or action.action_value is None
+            ):
                 err_msg = "Enter a piece ID or [E] to exit!"
                 continue
 
@@ -86,7 +88,7 @@ class GameController(BaseController):
             game.switch_turn()
             err_msg = ""
 
-        #TODO: Add specific error messege if MOVE_PIECE action is received telling player that game is over??
+        # TODO: Add specific error messege if MOVE_PIECE action is received telling player that game is over??
 
         # Second loop to decide what to do after game is won
         while game.status != GameStatus.InProgress:
@@ -114,3 +116,5 @@ class GameController(BaseController):
 
             if action.action_type == ActionType.QUIT_GAME:
                 return QuitController(game)
+
+        return None

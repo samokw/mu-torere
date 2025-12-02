@@ -18,5 +18,4 @@ class MainMenu(BasePage):
         print(MainMenu.main_menu_string)
 
     def get_input(self):
-        retrieved_input = non_blocking_input()
-        return retrieved_input
+        return non_blocking_input()
