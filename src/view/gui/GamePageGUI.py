@@ -121,7 +121,7 @@ class GamePageGUI(GUIPage):
                 space.draw(
                     PLAYER_COLORS[
                         str(
-                            self.game_status.piece_owners[curr_space_piece]
+                            self.game_status.piece_owners[curr_space_piece] + 1
                         )
                     ][0],
                     self.screen,
