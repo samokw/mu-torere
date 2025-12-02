@@ -141,7 +141,7 @@ class GamePageGUI(GUIPage):
         # display lines connecting board spaces
 
         for i in range(BoardPosition.TopLeft.value, BoardPosition.TopRight.value + 1):
-            next_space = i + 1 if i < BoardPosition.TopRight.value else BoardPosition.TopLeft
+            next_space = i + 1 if i < BoardPosition.TopRight.value else BoardPosition.TopLeft.value
             pygame.draw.line(self.screen,
                             pygame.Color("black"),
                             self.board_spaces[i].pos
