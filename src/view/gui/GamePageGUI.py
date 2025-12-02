@@ -13,12 +13,12 @@ BOARD_PADDING = 40
 BUTTON_OFFSET = 10
 SCREEN_PADDING = 50
 FONT_SIZE = TextStyles.paragraph().height
-BOARDSPACE_OFFSET_VERT = 50
-BOARDSPACE_OFFSET_HOR = 50
+SPACE_RADIUS = 15
+BOARDSPACE_OFFSET_VERT = SPACE_RADIUS * 3
+BOARDSPACE_OFFSET_HOR = SPACE_RADIUS * 3
 # board radius refers to the distance between the center of board and the board spaces
 BOARD_RADIUS = BOARDSPACE_OFFSET_HOR * 3 / 2
-SPACE_RADIUS = 7
-PLAYER_COLORS = {"1": pygame.Color("red"), "2": pygame.Color("blue"), "0": None}
+PLAYER_COLORS = {"1": (pygame.Color("green"), "green"), "2": (pygame.Color("blue"), "blue"), "0": None}
 EMPTY_COLOR = pygame.Color("gray")
 BUTTON_SIZE = (100, 20)
 
@@ -87,7 +87,8 @@ class GamePageGUI(GUIPage):
                     TextStyles.paragraph(),
                     "Player "
                     + str(int(self.game_status.curr_player_id) + 1)
-                    + "'s Turn",
+                    + "'s Turn (" + PLAYER_COLORS[str(int(self.game_status.curr_player_id) + 1)][1]
+                    + " pieces)"
                 )
             )
         else:
@@ -95,7 +96,9 @@ class GamePageGUI(GUIPage):
                 Text(
                     (centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
                     TextStyles.paragraph(),
-                    "Player " + str(self.winning_player) + " has won!",
+                    "Player " + str(self.winning_player) + " (" + 
+                    PLAYER_COLORS[str(self.winning_player)][1]
+                    + ") has won!",
                 )
             )
 
@@ -121,7 +124,7 @@ class GamePageGUI(GUIPage):
                                 self.game_status.curr_board[space.board_position.value]
                             ]
                         )
-                    ],
+                    ][0],
                     self.screen,
                 )
 
@@ -131,7 +134,7 @@ class GamePageGUI(GUIPage):
         )
 
         # display buttons for options when game is over
-        if self.winning_player != 0:
+        if self.winning_player == 1 or self.winning_player == 2:
             for but_info in GAME_OVER_BUTTONS:
                 self._add_button(
                     Button(next_button_pos, BUTTON_SIZE[0], BUTTON_SIZE[1], but_info)
@@ -169,7 +172,7 @@ class GamePageGUI(GUIPage):
                             ]
                             + 1
                         )
-                    ],
+                    ][0],
                     self.screen,
                 )
         for button in self.buttons:
