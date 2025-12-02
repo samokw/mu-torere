@@ -20,7 +20,7 @@ BOARDSPACE_OFFSET_HOR = SPACE_RADIUS * 4
 BOARD_RADIUS = BOARDSPACE_OFFSET_HOR * 3 / 2
 PLAYER_COLORS = {"1": (pygame.Color("green"), "green"), "2": (pygame.Color("blue"), "blue"), "0": None}
 EMPTY_COLOR = pygame.Color("gray")
-BUTTON_SIZE = (100, 25)
+BUTTON_SIZE = (125, 25)
 
 GAME_BUTTONS = [
     ButtonInfo(
@@ -198,6 +198,19 @@ class GamePageGUI(GUIPage):
                 )
         for button in self.buttons:
             button.draw(self.screen)
+
+        for i in range(BoardPosition.TopLeft.value, BoardPosition.TopRight.value + 1):
+            next_space = i + 1 if i < BoardPosition.TopRight.value else BoardPosition.TopLeft.value
+            pygame.draw.line(self.screen,
+                            pygame.Color("black"),
+                            self.board_spaces[i].pos
+                            ,self.board_spaces[next_space].pos,
+                            width=2)
+            pygame.draw.line(self.screen,
+                            pygame.Color("black"),
+                            self.board_spaces[i].pos,
+                            self.board_spaces[BoardPosition.Middle.value].pos,
+                            width=2)
 
         pygame.display.flip()
 
