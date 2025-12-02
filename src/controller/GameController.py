@@ -5,6 +5,7 @@ from model.Game import Game
 from model.GameStatus import GameStatus
 from view.Action import ActionType
 from view.View import View
+from view.Action import Action, ActionType
 
 
 class GameController(BaseController):
@@ -84,6 +85,8 @@ class GameController(BaseController):
             # Go to next turn if not
             game.switch_turn()
             err_msg = ""
+
+        #TODO: Add specific error messege if MOVE_PIECE action is received telling player that game is over??
 
         # Second loop to decide what to do after game is won
         while game.status != GameStatus.InProgress:

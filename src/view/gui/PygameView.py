@@ -6,9 +6,11 @@ from view.gui.Button import Button
 from view.gui.GUIPage import GUIPage
 from view.gui.MainMenuGUI import MainMenuGUI
 from view.gui.RulesPageGUI import RulesPageGUI
+from view.gui.GamePageGUI import GamePageGUI
 from view.gui.QuitGUI import QuitGUI
 from view.gui.SaveConfirmationGUI import SaveConfirmationGUI
 from view.View import View
+from model.GameStatus import GameStatus
 
 SCREEN_SIZE = (1280, 720)
 
@@ -41,15 +43,17 @@ class PygameView(View):
         self.current_gui = QuitGUI(self.screen)
         self.current_gui.display()
 
-    def display_game_page(self, err_msg: str, winning_player: int, game_data: GameDTO):
-        pass
+    def display_game_page(self, err_msg: str, game_data: GameDTO):
+        self.current_gui = GamePageGUI(self.screen, game_data)
+        self.current_gui.display()
 
     def display_save_status(self, status):
         self.current_gui = SaveConfirmationGUI(self.screen, status)
         self.current_gui.display()
 
-    def display_victory_page(self, err_msg, game_status, game_data):
-        pass
+    def display_victory_page(self, err_msg, game_data):
+        self.current_gui = GamePageGUI(self.screen, game_data)
+        self.current_gui.display()
 
     def get_next_action(self) -> Action | None:
         return self.current_gui.check_for_action()
