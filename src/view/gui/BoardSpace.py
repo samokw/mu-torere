@@ -25,7 +25,7 @@ class BoardSpace:
         self.board_position = board_position
         self.radius = radius
         self.rect = pygame.Rect(
-            pos[0], pos[1], radius, radius
+            pos[0], pos[1], radius * 1.2, radius * 1.2
         )  # for now, a rect will be used to check for clicks
         self.rect.center = pos
         self.color = color
@@ -35,7 +35,17 @@ class BoardSpace:
         return self.rect.collidepoint(click_pos)
 
     def draw(self, fill_color: pygame.Color | None, screen: pygame.Surface):
-        pygame.draw.circle(screen, self.color, self.pos, self.radius)
+        new_radius = self.radius
+        if self.rect.collidepoint(pygame.mouse.get_pos()):
+            new_radius = self.radius * (5/6)
+            pygame.draw.circle(
+                screen,
+                pygame.Color(0, 221, 255),
+                self.pos,
+                self.radius
+            )
+
+        pygame.draw.circle(screen, self.color, self.pos, new_radius)
 
         # if this board space has a piece, fill the space with the corresponding color
         if fill_color is not None:

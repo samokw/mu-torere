@@ -14,8 +14,8 @@ BUTTON_OFFSET = 10
 SCREEN_PADDING = 50
 FONT_SIZE = TextStyles.paragraph().height
 SPACE_RADIUS = 15
-BOARDSPACE_OFFSET_VERT = SPACE_RADIUS * 3
-BOARDSPACE_OFFSET_HOR = SPACE_RADIUS * 3
+BOARDSPACE_OFFSET_VERT = SPACE_RADIUS * 4
+BOARDSPACE_OFFSET_HOR = SPACE_RADIUS * 4
 # board radius refers to the distance between the center of board and the board spaces
 BOARD_RADIUS = BOARDSPACE_OFFSET_HOR * 3 / 2
 PLAYER_COLORS = {"1": (pygame.Color("green"), "green"), "2": (pygame.Color("blue"), "blue"), "0": None}
@@ -94,7 +94,7 @@ class GamePageGUI(GUIPage):
         else:
             self.text.append(
                 Text(
-                    (centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
+                    (centerx, self.screen.get_rect().top + (FONT_SIZE / 2) + SCREEN_PADDING),
                     TextStyles.paragraph(),
                     "Player " + str(self.winning_player) + " (" + 
                     PLAYER_COLORS[str(self.winning_player)][1]
@@ -129,7 +129,7 @@ class GamePageGUI(GUIPage):
 
         next_button_pos = (
             self.screen.get_rect().left + SCREEN_PADDING,
-            self.screen.get_rect().bottom - BUTTON_SIZE[1],
+            self.screen.get_rect().bottom - BUTTON_SIZE[1] - SCREEN_PADDING,
         )
 
         # display buttons for options when game is over
