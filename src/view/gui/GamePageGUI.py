@@ -11,8 +11,8 @@ from view.gui.Theme import TextStyles, ThemeColours
 
 BOARD_PADDING = 40
 BUTTON_OFFSET = 10
-SCREEN_PADDING = 40
-FONT_SIZE = TextStyles.header_3().height
+SCREEN_PADDING = (50, 20, 20, 20)
+FONT_SIZE = TextStyles.paragraph().height
 SPACE_RADIUS = 30
 BOARDSPACE_OFFSET_VERT = SPACE_RADIUS * 4
 BOARDSPACE_OFFSET_HOR = SPACE_RADIUS * 4
@@ -20,7 +20,7 @@ BOARDSPACE_OFFSET_HOR = SPACE_RADIUS * 4
 BOARD_RADIUS = BOARDSPACE_OFFSET_HOR * 3 / 2
 PLAYER_COLORS = {"1": (pygame.Color("green"), "green"), "2": (pygame.Color("blue"), "blue"), "0": None}
 EMPTY_COLOR = pygame.Color("gray")
-BUTTON_SIZE = (100, 40)
+BUTTON_SIZE = (100, 25)
 
 GAME_BUTTONS = [
     ButtonInfo(
@@ -86,7 +86,7 @@ class GamePageGUI(GUIPage):
         if self.winning_player == 0 or self.winning_player is None:
             self.text.append(
                 Text(
-                    (centerx, self.screen.get_rect().top + (FONT_SIZE / 2) + SCREEN_PADDING),
+                    (centerx, self.screen.get_rect().top + (FONT_SIZE / 2) + SCREEN_PADDING[0]),
                     TextStyles.paragraph(),
                     "Player "
                     + str(int(self.game_status.curr_player_id) + 1)
@@ -97,7 +97,7 @@ class GamePageGUI(GUIPage):
         else:
             self.text.append(
                 Text(
-                    (centerx, self.screen.get_rect().top + (FONT_SIZE / 2) + SCREEN_PADDING),
+                    (centerx, self.screen.get_rect().top + (FONT_SIZE / 2) + SCREEN_PADDING[0]),
                     TextStyles.paragraph(),
                     "Player " + str(self.winning_player) + " (" + 
                     PLAYER_COLORS[str(self.winning_player)][1]
@@ -152,7 +152,7 @@ class GamePageGUI(GUIPage):
         
         next_button_pos = (
             self.screen.get_rect().centerx,
-            self.screen.get_rect().bottom - BUTTON_SIZE[1] - SCREEN_PADDING,
+            self.screen.get_rect().bottom - BUTTON_SIZE[1] - SCREEN_PADDING[3],
         )
 
         if self.winning_player == 1 or self.winning_player == 2:
