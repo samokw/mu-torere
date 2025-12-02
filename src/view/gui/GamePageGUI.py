@@ -92,7 +92,6 @@ class GamePageGUI(GUIPage):
                 )
             )
         else:
-            print(f"winning_player is {self.winning_player}")
             self.text.append(
                 Text(
                     (centerx, self.screen.get_rect().top + (FONT_SIZE / 2)),
@@ -118,12 +117,11 @@ class GamePageGUI(GUIPage):
             if curr_space_piece == 0:
                 space.draw(None, self.screen)
             else:
+                print(f"*****************space space is {space.board_position} {space.board_position.value} piece is {curr_space_piece}")
                 space.draw(
                     PLAYER_COLORS[
                         str(
-                            self.game_status.piece_owners[
-                                self.game_status.curr_board[space.board_position.value]
-                            ]
+                            self.game_status.piece_owners[curr_space_piece]
                         )
                     ][0],
                     self.screen,
