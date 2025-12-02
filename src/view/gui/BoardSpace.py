@@ -49,7 +49,7 @@ class BoardSpace:
 
         # if this board space has a piece, fill the space with the corresponding color
         if fill_color is not None:
-            fill_radius = self.radius - 1
+            fill_radius = self.radius * 0.8
             pygame.draw.circle(screen, fill_color, self.pos, fill_radius)
 
     def on_click(self) -> Action | None:
