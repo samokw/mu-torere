@@ -1,6 +1,8 @@
 # Mu-Torere
 A quick 2-player strategy game where a piece can only have one possible move at a time.
 
+![GUI](assets/gui_start.png)
+
 ## Table of Contents
 1. [About Mu-Torere](#about-mu-torere)
 2. [Installing and Running the Program](#installing-and-running-the-program)
@@ -28,15 +30,25 @@ To win the game, the opponent must have no pieces that can move on their turn.
 This program requires **Python 3.11** or higher to run. You can install **Python 3.11+** from [python.org](https://www.python.org/downloads/)
 
 ### Installing and Running
-1. Download this project to your computer
-2. Open a terminal and navigate to the `src/` folder of this project
-3. Run `python main.py` (or `python3 main.py` if the `python` command is unavailable)
+1. Clone this repository:
+   ```bash
+   git clone https://gitlab.socs.uoguelph.ca/cis3260f25/team-12/mu-torere.git
+   ```
+2. Navigate to the `src/` folder:
+   ```bash
+   cd mu-torere/src
+   ```
+3. Run the program:
+   ```bash
+   python3 main.py
+   ```
+   (On Windows, you may need to use `python main.py` instead)
 
 ## Guide and Demo
 
 ### Main Menu Page
 
-![Main Menu Page](/README/start_game.png)
+![Main Menu Page](assets/start_game.png)
 
 - Press S to start a new game.
 - Press L to load your last saved game.
@@ -45,12 +57,12 @@ This program requires **Python 3.11** or higher to run. You can install **Python
 
 ### Instructions Page
 
-![Instructions Page](/README/instructions.png)
+![Instructions Page](assets/instructions.png)
 
 
 ### Player Turn Page
 
-![Player Turn Page](/README/player_turn.png)
+![Player Turn Page](assets/player_turn.png)
 
 - On this screen, select a piece by typing its ID. Green numbers are Player 0 (1–4); blue numbers are Player 1 (5–8).
 - If the move isn’t legal, a message will appear and you can try a different piece.
@@ -58,12 +70,12 @@ This program requires **Python 3.11** or higher to run. You can install **Python
 
 ### Exit + Save Page
 
-![Exit + Save Page](/README/save+exit.png)
+![Exit + Save Page](assets/save+exit.png)
 - Press E on any turn to open the Exit + Save page and quit (optionally save first).
 
 ### Win Game
 
-![Fixtures By Year](/README/win_game.png)
+![Win Game](assets/win_game.png)
 - The game ends when the player to move has no legal moves; the other player wins.
 
 
