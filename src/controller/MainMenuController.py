@@ -27,6 +27,11 @@ class MainMenuController(BaseController):
             elif page_input.action_type == ActionType.LOAD_GAME:
                 loaded_game = Game()
                 loaded_game = loaded_game.load_game()
+
+                if loaded_game is None:
+                    err_msg = "Failed to load game!"
+                    continue
+
                 next_controller = GameController(loaded_game)
             elif page_input.action_type == ActionType.READ_RULES:
                 next_controller = RuleController(None)

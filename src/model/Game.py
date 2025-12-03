@@ -113,6 +113,8 @@ class Game:
                 new_game.board.positions[i] = int(read_lines[i + 1])
         except:
             return None
+
+        new_game.status = new_game.check_for_winner(new_game.board)
         return new_game
 
     def __str__(self):
