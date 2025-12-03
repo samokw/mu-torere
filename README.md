@@ -59,6 +59,7 @@ This program requires **Python 3.11** or higher to run. You can install **Python
 ### Instructions Page
 
 ![Instructions Page](assets/instructions.png)
+![GUI Instructions Page](assets/gui_instructions.png)
 
 
 ### Player Turn Page
@@ -80,6 +81,7 @@ This program requires **Python 3.11** or higher to run. You can install **Python
 ### Win Game
 
 ![Win Game](assets/win_game.png)
+![GUI Win Game](assets/gui_win_game.png)
 - The game ends when the player to move has no legal moves; the other player wins.
 
 

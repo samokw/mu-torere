@@ -12,16 +12,23 @@ class RulesPageGUI(BasicMenuPageGUI):
             "Instructions for Mu-Torere",
             TextStyles.header_2(),
         ),
+        ("", TextStyles.paragraph()),
         (
-            "Mu Torere - Players take turns moving their pieces to empty adjacent slots or the",
+            "Players take turns moving their pieces to empty",
             TextStyles.paragraph(),
         ),
         (
-            "middle if flanked by an emnemy piece. To win the enemy must have no availble moves.",
+            "adjacent slots or the middle if flanked by an enemy piece.",
             TextStyles.paragraph(),
         ),
+        ("", TextStyles.paragraph()),
         (
-            "How to play - Select piece owned by you with a valid move available.",
+            "To win, the enemy must have no available moves.",
+            TextStyles.paragraph(),
+        ),
+        ("", TextStyles.paragraph()),
+        (
+            "How to play: Select a piece you own with a valid move.",
             TextStyles.paragraph(),
         ),
     ]
