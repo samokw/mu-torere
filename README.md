@@ -63,14 +63,17 @@ This program requires **Python 3.11** or higher to run. You can install **Python
 ### Player Turn Page
 
 ![Player Turn Page](assets/player_turn.png)
+![GUI Player Turn Page](assets/gui_start_game.png)
 
 - On this screen, select a piece by typing its ID. Green numbers are Player 0 (1–4); blue numbers are Player 1 (5–8).
-- If the move isn’t legal, a message will appear and you can try a different piece.
+- If the move isn't legal, a message will appear and you can try a different piece.
 
 
 ### Exit + Save Page
 
 ![Exit + Save Page](assets/save+exit.png)
+![GUI Exit + Save Page](assets/gui_save+exit.png)
+
 - Press E on any turn to open the Exit + Save page and quit (optionally save first).
 
 ### Win Game
