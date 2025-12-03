@@ -12,6 +12,14 @@ class GameController(BaseController):
     def __init__(self, game: Game):
         self.game = game
 
+    def _get_winning_player(self, game_status: GameStatus) -> int:
+        """Convert GameStatus to winning player number."""
+        if game_status == GameStatus.WonByPlayer1:
+            return 1
+        if game_status == GameStatus.WonByPlayer2:
+            return 2
+        return 0
+
     def _create_game_dto(self, err_msg: str, winning_player: int = None) -> GameDTO:
         game = self.game
         current_player = game.players[game.turn]
@@ -88,28 +96,25 @@ class GameController(BaseController):
             game.switch_turn()
             err_msg = ""
 
-        # TODO: Add specific error messege if MOVE_PIECE action is received telling player that game is over??
+        return self._run_victory_loop(views)
 
-        # Second loop to decide what to do after game is won
+    def _run_victory_loop(self, views: list[View]):
+        """Handle the victory screen loop after game ends."""
+        game = self.game
+
         while game.status != GameStatus.InProgress:
-            # Determine winning player from game status
-            if game.status == GameStatus.WonByPlayer1:
-                winning_player = 1
-            elif game.status == GameStatus.WonByPlayer2:
-                winning_player = 2
-            else:
-                winning_player = 0
+            winning_player = self._get_winning_player(game.status)
 
             for view in views:
                 view.display_victory_page(
-                    err_msg, self._create_game_dto("", winning_player)
+                    "", self._create_game_dto("", winning_player)
                 )
             action = self.wait_for_next_action(views)
 
             if action.action_type == ActionType.START_NEW_GAME:
-                game = Game()
-                game.start_game(game.coin_toss())
-                return GameController(game)
+                new_game = Game()
+                new_game.start_game(new_game.coin_toss())
+                return GameController(new_game)
 
             if action.action_type == ActionType.GO_BACK:
                 return None

@@ -21,6 +21,8 @@ BOARD_RADIUS = BOARDSPACE_OFFSET_HOR * 3 / 2
 PLAYER_COLORS = {"1": (pygame.Color("green"), "green"), "2": (pygame.Color("blue"), "blue"), "0": None}
 EMPTY_COLOR = pygame.Color("gray")
 BUTTON_SIZE = (135, 25)
+PLAYER_1_WIN_ID = 1
+PLAYER_2_WIN_ID = 2
 
 GAME_BUTTONS = [
     ButtonInfo(
@@ -122,7 +124,6 @@ class GamePageGUI(GUIPage):
             if curr_space_piece == 0:
                 space.draw(None, self.screen)
             else:
-                print(f"*****************space space is {space.board_position} {space.board_position.value} piece is {curr_space_piece} owner is {self.game_status.piece_owners[curr_space_piece]}")
                 space.draw(
                     PLAYER_COLORS[
                         str(
@@ -155,7 +156,7 @@ class GamePageGUI(GUIPage):
             self.screen.get_rect().bottom - BUTTON_SIZE[1] - SCREEN_PADDING[3],
         )
 
-        if self.winning_player == 1 or self.winning_player == 2:
+        if self.winning_player in {PLAYER_1_WIN_ID, PLAYER_2_WIN_ID}:
             for but_info in GAME_OVER_BUTTONS:
                 self._add_button(
                     Button(next_button_pos, BUTTON_SIZE[0], BUTTON_SIZE[1], but_info)

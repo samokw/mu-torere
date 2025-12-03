@@ -1,4 +1,5 @@
 from dto.GameDTO import GameDTO
+from utils.BoardPosition import BoardPosition
 from view.BasePage import BasePage
 from view.non_blocking_input import non_blocking_input
 
@@ -36,13 +37,13 @@ class GamePage(BasePage):
         print_string = ""
 
         # Upper ring
-        print_string += f" {self.colourize_piece_id(dto, board_positions[8])}   {self.colourize_piece_id(dto, board_positions[1])}\n"
-        print_string += f"{self.colourize_piece_id(dto, board_positions[7])}     {self.colourize_piece_id(dto, board_positions[2])}\n"
+        print_string += f" {self.colourize_piece_id(dto, board_positions[BoardPosition.TopLeft.value])}   {self.colourize_piece_id(dto, board_positions[BoardPosition.TopRight.value])}\n"
+        print_string += f"{self.colourize_piece_id(dto, board_positions[BoardPosition.LeftTop.value])}     {self.colourize_piece_id(dto, board_positions[BoardPosition.RightTop.value])}\n"
         # Center
-        print_string += f"   {self.colourize_piece_id(dto, board_positions[0])}\n"
+        print_string += f"   {self.colourize_piece_id(dto, board_positions[BoardPosition.Middle.value])}\n"
         # Lower ring
-        print_string += f"{self.colourize_piece_id(dto, board_positions[6])}     {self.colourize_piece_id(dto, board_positions[3])}\n"
-        print_string += f" {self.colourize_piece_id(dto, board_positions[5])}   {self.colourize_piece_id(dto, board_positions[4])}\n"
+        print_string += f"{self.colourize_piece_id(dto, board_positions[BoardPosition.LeftBottom.value])}     {self.colourize_piece_id(dto, board_positions[BoardPosition.RightBottom.value])}\n"
+        print_string += f" {self.colourize_piece_id(dto, board_positions[BoardPosition.BottomLeft.value])}   {self.colourize_piece_id(dto, board_positions[BoardPosition.BottomRight.value])}\n"
 
         return print_string
 

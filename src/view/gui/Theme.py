@@ -13,11 +13,17 @@ class TextSize(Enum):
     PARAGRAPH = 32
 
 
-def get_font_path(name: str) -> Path:
-    return Path(Path.cwd(), "fonts", name).absolute()
+def get_font_path(name: str) -> Path | None:
+    """Get font path relative to the src directory, or None if not found."""
+    # Use __file__ to get path relative to this script, not cwd
+    src_dir = Path(__file__).parent.parent.parent  # view/gui -> view -> src
+    font_path = (src_dir / "fonts" / name).resolve()
+    if font_path.exists():
+        return font_path
+    return None  # Fall back to pygame default font
 
 
-# Might need to change this to fit different OSes
+# Works on all OSes since Path handles separators automatically
 DEFAULT_FONT = get_font_path("shantell_sans.ttf")
 TITLE_FONT = get_font_path("seaweed_script.ttf")
 BUTTON_FONT = get_font_path("shantell_sans.ttf")
