@@ -49,6 +49,7 @@ This program requires **Python 3.11** or higher to run. You can install **Python
 ### Main Menu Page
 
 ![Main Menu Page](assets/start_game.png)
+![GUI Main Menu Page](assets/gui_start_game.png)
 
 - Press S to start a new game.
 - Press L to load your last saved game.
@@ -63,7 +64,7 @@ This program requires **Python 3.11** or higher to run. You can install **Python
 ### Player Turn Page
 
 ![Player Turn Page](assets/player_turn.png)
-![GUI Player Turn Page](assets/gui_start_game.png)
+![GUI](assets/gui_start.png)
 
 - On this screen, select a piece by typing its ID. Green numbers are Player 0 (1–4); blue numbers are Player 1 (5–8).
 - If the move isn't legal, a message will appear and you can try a different piece.
