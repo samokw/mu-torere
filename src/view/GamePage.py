@@ -85,7 +85,6 @@ class GamePage(BasePage):
             # Opponent's pieces are dimmed
             if player_id == curr_player:
                 return f"{BOLD}{color}{piece_id}{RESET}"
-            else:
-                return f"{DIM}{color}{piece_id}{RESET}"
+            return f"{DIM}{color}{piece_id}{RESET}"
 
         return str(piece_id)
