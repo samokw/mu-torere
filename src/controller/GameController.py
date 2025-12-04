@@ -64,7 +64,7 @@ class GameController(BaseController):
                 action.action_type != ActionType.SELECT_PIECE
                 or action.action_value is None
             ):
-                err_msg = "Enter a piece ID or [E] to exit!"
+                err_msg = "Please enter a valid piece number or [E] to exit."
                 continue
 
             # Ensure given value is a valid piece
@@ -72,16 +72,16 @@ class GameController(BaseController):
                 piece_to_move = action.action_value
                 piece_position = game.board.positions.index(piece_to_move)
             except:
-                err_msg = "Enter a piece ID or [E] to exit!"
+                err_msg = "Piece not found on the board. Please select a valid piece."
                 continue
 
             if not current_player.is_owned(piece_to_move):
-                err_msg = "You do not own this piece!"
+                err_msg = "That piece belongs to your opponent. Select one of your own pieces."
                 continue
 
             # Validate the move is legal
             if not game.board.is_legal(game.board.positions, piece_position, game.turn):
-                err_msg = "You may not make that move!"
+                err_msg = "That piece has no available moves on the board."
                 continue
 
             # If we reached here, assume everything is valid.
