@@ -32,7 +32,7 @@ This program requires **Python 3.11** or higher to run. You can install **Python
 ### Installing and Running
 1. Clone this repository:
    ```bash
-   git clone https://gitlab.socs.uoguelph.ca/cis3260f25/team-12/mu-torere.git
+   git clone https://github.com/samokw/mu-torere.git
    ```
 2. Navigate to the `src/` folder:
    ```bash
